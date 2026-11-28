@@ -1,52 +1,12 @@
 {
-  "generatedAt": "2026-11-27T22:32:28.357Z",
+  "generatedAt": "2026-11-28T21:36:21.316Z",
   "kittens": [
-    {
-      "id": "211234447",
-      "name": "Noodle",
-      "photo": "https://new-s3.shelterluv.com/profile-pictures/16b3de77ca5c826e27725bc8bf5ffae4/8eab6223d933ec66ecd3dbe9e54fbcac.jpg",
-      "age_months": 19,
-      "intake": 1747872780,
-      "sex": "Male"
-    },
     {
       "id": "214655854",
       "name": "Pepper",
       "photo": "https://new-s3.shelterluv.com/profile-pictures/98be6ef8dbbe438d13ad346fc1136a41/6f281430cec966a9cd61e0881bb3c167.jpeg",
       "age_months": 11,
       "intake": 1790875648,
-      "sex": "Female"
-    },
-    {
-      "id": "215053407",
-      "name": "Finland",
-      "photo": "https://new-s3.shelterluv.com/profile-pictures/8f04a53e53af289dfd89d4cf0b3e4c9b/a726139ceda23a5139463b750e552ce0.jpg",
-      "age_months": 12,
-      "intake": 1791934320,
-      "sex": "Male"
-    },
-    {
-      "id": "214946660",
-      "name": "Luci",
-      "photo": "https://new-s3.shelterluv.com/profile-pictures/658495335fb3b72523729cc32cae793b/8bc9e10618b295352ab606c8c179e5e0.jpg",
-      "age_months": 2,
-      "intake": 1793577125,
-      "sex": "Female"
-    },
-    {
-      "id": "214946666",
-      "name": "Lilith",
-      "photo": "https://new-s3.shelterluv.com/profile-pictures/76c50daaf70019c7b851ff77d4ec106e/16823850d139458961b578facf2afa50.jpg",
-      "age_months": 2,
-      "intake": 1793577125,
-      "sex": "Female"
-    },
-    {
-      "id": "214993410",
-      "name": "Rosemary",
-      "photo": "https://new-s3.shelterluv.com/profile-pictures/8c9818aafa69bf387ef8139d679b7117/fa929cd0edcd738238d5faa4fa7d6db2.jpg",
-      "age_months": 4,
-      "intake": 1794186014,
       "sex": "Female"
     },
     {
@@ -58,11 +18,35 @@
       "sex": "Female"
     },
     {
-      "id": "214993673",
-      "name": "Fjord",
-      "photo": "https://new-s3.shelterluv.com/profile-pictures/5231955bcf0730f6ce678d41034ceccc/1770d958ee81d9db5ff59611b527eb49.JPEG",
-      "age_months": 3,
-      "intake": 1794195073,
+      "id": "215000933",
+      "name": "Pancake",
+      "photo": "https://new-s3.shelterluv.com/profile-pictures/e6b0dba7372cad859d7a9c1443efa792/be82f64eb890d4209d51ca8a2e7a507e.jpg",
+      "age_months": 5,
+      "intake": 1794288949,
+      "sex": "Male"
+    },
+    {
+      "id": "215056621",
+      "name": "Elizabeth",
+      "photo": "https://new-s3.shelterluv.com/profile-pictures/5b3de279e5f3fc5fbe7ac9048ca9df78/d52f7f3585e3f48cca82ff419117ef26.jpeg",
+      "age_months": 12,
+      "intake": 1794805196,
+      "sex": "Female"
+    },
+    {
+      "id": "215056622",
+      "name": "Arthur",
+      "photo": "https://new-s3.shelterluv.com/profile-pictures/ecabd0fa779cb4dfc5d4b8242fab8a96/1c024d3a5f9eb9cb20816654b9babab0.jpg",
+      "age_months": 2,
+      "intake": 1794805196,
+      "sex": "Male"
+    },
+    {
+      "id": "215091146",
+      "name": "Orion",
+      "photo": "https://new-s3.shelterluv.com/profile-pictures/f17bb2e34383d5005d5906268b895f80/a006ea4639a50a57ab98e279413b37cb.jpg",
+      "age_months": 72,
+      "intake": 1795190382,
       "sex": "Male"
     }
   ]
