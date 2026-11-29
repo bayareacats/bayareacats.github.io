@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-28T21:36:21.316Z",
+  "generatedAt": "2026-11-29T21:35:56.469Z",
   "kittens": [
     {
       "id": "214655854",
@@ -47,6 +47,22 @@
       "photo": "https://new-s3.shelterluv.com/profile-pictures/f17bb2e34383d5005d5906268b895f80/a006ea4639a50a57ab98e279413b37cb.jpg",
       "age_months": 72,
       "intake": 1795190382,
+      "sex": "Male"
+    },
+    {
+      "id": "214669244",
+      "name": "Molly",
+      "photo": "https://new-s3.shelterluv.com/profile-pictures/1883d0f15761a978201d42645356263d/5e264b58c5b34f31363c66f9c9b25a58.jpeg",
+      "age_months": 4,
+      "intake": 1795981306,
+      "sex": "Female"
+    },
+    {
+      "id": "214993673",
+      "name": "Fjord",
+      "photo": "https://new-s3.shelterluv.com/profile-pictures/5231955bcf0730f6ce678d41034ceccc/1770d958ee81d9db5ff59611b527eb49.JPEG",
+      "age_months": 3,
+      "intake": 1795981359,
       "sex": "Male"
     }
   ]
