@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-29T21:35:56.469Z",
+  "generatedAt": "2026-12-01T04:31:45.015Z",
   "kittens": [
     {
       "id": "214655854",
@@ -7,14 +7,6 @@
       "photo": "https://new-s3.shelterluv.com/profile-pictures/98be6ef8dbbe438d13ad346fc1136a41/6f281430cec966a9cd61e0881bb3c167.jpeg",
       "age_months": 11,
       "intake": 1790875648,
-      "sex": "Female"
-    },
-    {
-      "id": "214993411",
-      "name": "Sage",
-      "photo": "https://new-s3.shelterluv.com/profile-pictures/afb732b80fd892661c4a38472928dd65/5049dad18b8d4d16b81cfc61ee6d7d48.jpeg",
-      "age_months": 10,
-      "intake": 1794186014,
       "sex": "Female"
     },
     {
@@ -36,7 +28,7 @@
     {
       "id": "215056622",
       "name": "Arthur",
-      "photo": "https://new-s3.shelterluv.com/profile-pictures/ecabd0fa779cb4dfc5d4b8242fab8a96/1c024d3a5f9eb9cb20816654b9babab0.jpg",
+      "photo": "https://new-s3.shelterluv.com/profile-pictures/a8c84c697ca4168a658f3b4b9276137b/76582b4b8096c9350124cf92566691fd.jpg",
       "age_months": 2,
       "intake": 1794805196,
       "sex": "Male"
