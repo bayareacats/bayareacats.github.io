@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-02T12:19:00.981Z",
+  "generatedAt": "2026-12-03T16:21:55.771Z",
   "kittens": [
     {
       "id": "214655854",
@@ -34,10 +34,18 @@
       "sex": "Male"
     },
     {
+      "id": "215079223",
+      "name": "Caroline",
+      "photo": "https://new-s3.shelterluv.com/profile-pictures/2d2b4ef0adff08f659e3f9391acbd854/00c44c2be18c75a1bcbc751a1a19a2f5.jpeg",
+      "age_months": 12,
+      "intake": 1795019340,
+      "sex": "Female"
+    },
+    {
       "id": "215079227",
       "name": "Stefan",
-      "photo": "https://new-s3.shelterluv.com/profile-pictures/4cea4c3ec978703bbacba7c76439698b/12c5af9100988a6a0c008d749e2fe387.jpeg",
-      "age_months": 1,
+      "photo": "https://new-s3.shelterluv.com/profile-pictures/d05ec76a5fc9239981f72da5bc208bd6/65588afe141c8fd5c3f15a89bfb330e2.jpeg",
+      "age_months": 2,
       "intake": 1795019340,
       "sex": "Male"
     },
@@ -52,18 +60,10 @@
     {
       "id": "215102698",
       "name": "JubJub",
-      "photo": "https://new-s3.shelterluv.com/profile-pictures/b647c292ecda22132a39e437d9cf8069/1adcde39ec82f98aee7e319f5cb9eb86.jpeg",
+      "photo": "https://new-s3.shelterluv.com/profile-pictures/ca7460d3d9e0b67cda8739360eb20063/19cb4996f3f93d3f9a3eeb060f96ced0.jpeg",
       "age_months": 4,
       "intake": 1795334400,
       "sex": "Male"
-    },
-    {
-      "id": "215102699",
-      "name": "Tumtum",
-      "photo": "https://new-s3.shelterluv.com/profile-pictures/a64f3b7478024be1e9f01f5da30d2165/eb8eb7620e53d324bcfe3d7f31e39248.jpeg",
-      "age_months": 4,
-      "intake": 1795334400,
-      "sex": "Female"
     }
   ]
 }
