@@ -4,8 +4,8 @@ Turn it off by setting angel_tree_helper: false in _config.yml.
 {% endcomment %}
 {% if site.angel_tree_helper != false and page.url != '/angel-tree' and page.url != '/angel-tree.html' %}
 <div class="at-helper" id="at-helper" hidden>
-    <div class="at-helper-bubble">
-        <button type="button" class="at-helper-close" id="at-helper-close" aria-label="Close angel tree reminder">&times;</button>
+    <div class="at-helper-bubble" id="at-helper-bubble">
+        <button type="button" class="at-helper-close" id="at-helper-close" aria-label="Close message">&times;</button>
         <p>Our cats made holiday wishes.</p>
         <a href="{{ site.baseurl }}/angel-tree" class="at-helper-go" id="at-helper-go">See the angel tree</a>
     </div>
@@ -39,7 +39,7 @@ Turn it off by setting angel_tree_helper: false in _config.yml.
   font-family: "Open Sans", system-ui, sans-serif;
   animation: at-helper-in 0.45s cubic-bezier(.2, 1.4, .4, 1) both;
 }
-.at-helper[hidden] { display: none; }
+.at-helper[hidden], .at-helper-bubble[hidden] { display: none; }
 .at-helper-bubble {
   position: relative;
   max-width: 11.5rem;
@@ -132,12 +132,14 @@ Turn it off by setting angel_tree_helper: false in _config.yml.
   var KEY = 'bac_angel_tree_helper_dismissed';
   var DAYS = 3;
   var el = document.getElementById('at-helper');
+  var bubble = document.getElementById('at-helper-bubble');
   if (!el) return;
+  // The X only closes the speech bubble; the little tree always stays.
+  // A closed bubble stays closed for a few days. Add ?helper=reset to any URL to bring it back.
   try {
-    // Visit any page with ?helper=reset to bring the helper back after closing it.
     if (/[?&]helper=reset\b/.test(location.search)) localStorage.removeItem(KEY);
     var t = Number(localStorage.getItem(KEY));
-    if (t && Date.now() - t < DAYS * 86400000) return;
+    if (t && Date.now() - t < DAYS * 86400000) bubble.hidden = true;
   } catch (e) {}
 
   function track(name, label) {
@@ -147,7 +149,7 @@ Turn it off by setting angel_tree_helper: false in _config.yml.
   setTimeout(function () { el.hidden = false; }, 1500);
 
   document.getElementById('at-helper-close').addEventListener('click', function () {
-    el.hidden = true;
+    bubble.hidden = true;
     try { localStorage.setItem(KEY, String(Date.now())); } catch (e) {}
     track('angel_tree_helper_close', 'close');
   });
