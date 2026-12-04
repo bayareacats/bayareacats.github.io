@@ -6,9 +6,13 @@ title: Donate | Bay Area Cats
 {% assign givebutter_url = 'https://givebutter.com/' | append: givebutter_campaign %}
 {% assign cats_assisted_total = nil %}
 {% assign adoptions_total = nil %}
+{% assign cats_fixed_total = nil %}
 {% for metric in site.data.impact_stats.metrics %}
     {% if metric.key == 'cats_assisted' %}
         {% assign cats_assisted_total = metric.value %}
+    {% endif %}
+    {% if metric.key == 'cats_fixed' %}
+        {% assign cats_fixed_total = metric.value %}
     {% endif %}
     {% if metric.key == 'adoptions' %}
         {% assign adoptions_total = metric.value %}
@@ -27,7 +31,7 @@ title: Donate | Bay Area Cats
                         <p>Bay Area Cats is a volunteer-run, data-driven nonprofit dedicated to reducing cat overpopulation through prevention, rescue, and adoption. Your donation directly funds spay/neuter surgeries, veterinary care, and foster support for cats and kittens across Silicon Valley.</p>
                         {% if cats_assisted_total %}
                         <div class="donate-hero-stat">
-                            <span class="donate-hero-number">{{ cats_assisted_total }}</span>
+                            <span class="donate-hero-number">{% include number.html n=cats_assisted_total %}</span>
                             <span class="donate-hero-label"><strong>total cats assisted</strong> and counting,<br/>thanks to donors like you</span>
                         </div>
                         {% endif %}
@@ -71,50 +75,53 @@ title: Donate | Bay Area Cats
                 <div class="donate-impact-copy">
                     <p class="donate-kicker">Our impact</p>
                     <h3>Proof your dollars work</h3>
-                    <p>We track every cat. Since 2022 we've helped thousands across Cupertino, Sunnyvale, and San Jose. And we publish the numbers.</p>
+                    <p>We track every cat. Since 2022 we've helped thousands across Santa Clara County and beyond. And we publish the numbers.</p>
                 </div>
 
+                {% if cats_fixed_total %}
                 <div class="bac-stats bac-stats-donate">
-                    <div class="bac-stat donate-adoptions-stat">
-                        <div class="donate-hero-number" id="adopted">{{ adoptions_total | default: 1106 }}</div>
+                    <div class="bac-stat donate-fixed-stat">
+                        <div class="donate-hero-number" id="fixed">{% include number.html n=cats_fixed_total %}</div>
                         <div class="donate-hero-label">
-                            <strong>total adoptions</strong>
+                            <strong>cats spayed and neutered</strong>
                         </div>
                     </div>
                 </div>
+                {% endif %}
             </section>
 
             <hr class="major" />
 
                 <iframe class="airtable-embed" src="https://airtable.com/embed/appklgrXgkT9hR2Ts/shr4RCpUUqQAJ2wlL" frameborder="0" onmousewheel="" width="100%" height="950" style="background: transparent; border: 1px solid #ccc;"></iframe><br/><br/>
 
+                {% if adoptions_total %}
                 <hr class="major" />
-                <section class="donate-options donate-stock" id="stock">
-                    <p class="donate-kicker">Give stock</p>
-                    <h3>Donate stock</h3>
-                    <p class="donate-options-intro">Giving appreciated stock can mean no capital gains tax for you and a bigger gift for the cats. You'll need our legal name, <strong>Bay Area Cats</strong>, and tax ID <strong>88-2869965</strong>.</p>
-                    {% if site.stock_donation_url and site.stock_donation_url != "" %}
-                    <a class="petco-action-button donate-stock-button" href="{{ site.stock_donation_url }}" target="_blank" rel="noopener">Donate stock</a>
-                    {% else %}
-                    <a class="petco-action-button donate-stock-button" href="mailto:{{ site.email }}?subject=Stock%20donation">Email us to give stock</a>
-                    {% endif %}
+                <section class="donate-proof donate-adoptions" id="adopted">
+                    <div class="donate-adoptions-copy">
+                        <h3>Adoptions</h3>
+                        <p>We opened our adoption center in June 2025. Since then, we found loving homes for <strong>{% include number.html n=adoptions_total %} cats</strong>.</p>
+                    </div>
+                    <div class="bac-stats bac-stats-donate">
+                        <div class="bac-stat donate-adoptions-stat">
+                            <div class="donate-hero-number">{% include number.html n=adoptions_total %}</div>
+                            <div class="donate-hero-label">
+                                <strong>adoptions</strong>
+                            </div>
+                        </div>
+                    </div>
                 </section>
-                <script>
-                (function () {
-                  var btn = document.querySelector('.donate-stock-button');
-                  if (!btn) return;
-                  btn.addEventListener('click', function () {
-                    if (typeof window.gtag === 'function') {
-                      gtag('event', 'donate_stock_click', { event_category: 'donate', event_label: 'stock' });
-                    }
-                  });
-                })();
-                </script>
+                <div class="donate-adopted-grid">
+                    <img src="{{ site.baseurl }}/images/adopted-home-1.jpg" alt="Orange kitten and black cat touching noses on the back of a couch" loading="lazy" width="700" height="700" />
+                    <img src="{{ site.baseurl }}/images/adopted-home-2.jpg" alt="Two tabby kittens lying belly up together on a fluffy white bed" loading="lazy" width="700" height="700" />
+                    <img src="{{ site.baseurl }}/images/adopted-home-3.jpg" alt="Brown tabby kitten asleep on its back, stretched out on a gray couch" loading="lazy" width="700" height="700" />
+                    <img src="{{ site.baseurl }}/images/adopted-home-4.jpg" alt="Cream kitten and black kitten on a windowsill blanket" loading="lazy" width="700" height="700" />
+                </div>
+                {% endif %}
 
                 <hr class="major" />
                 <section class="donate-options">
                     <p class="donate-kicker">Other ways to help</p>
-                    <h3>Send supplies</h3>
+                    <h3>More ways to give</h3>
                     <div class="donate-option-grid">
                         <article class="donate-option-card">
                             <h4>Give a Cat a Box</h4>
@@ -131,8 +138,24 @@ title: Donate | Bay Area Cats
                             <p>Medical and everyday supplies, shipped straight to us.</p>
                             <a href="https://a.co/4CxxGb9" target="_blank" rel="noopener">Shop Amazon <span aria-hidden="true">→</span></a>
                         </article>
+                        <article class="donate-option-card" id="stock">
+                            <h4>Donate stock</h4>
+                            <p>Give appreciated stock through <strong>DonateStock</strong> and you may avoid capital gains tax.</p>
+                            <a class="donate-stock-link" href="{{ site.stock_donation_url | default: 'https://donatestock.com/bay-area-cats' }}" target="_blank" rel="noopener">Donate stock <span aria-hidden="true">→</span></a>
+                        </article>
                     </div>
                 </section>
+                <script>
+                (function () {
+                  var link = document.querySelector('.donate-stock-link');
+                  if (!link) return;
+                  link.addEventListener('click', function () {
+                    if (typeof window.gtag === 'function') {
+                      gtag('event', 'donate_stock_click', { event_category: 'donate', event_label: 'stock' });
+                    }
+                  });
+                })();
+                </script>
 
                 <hr class="major" />
 

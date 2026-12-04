@@ -19,6 +19,12 @@ const PAGE_SIZE = Number.isInteger(requestedPageSize)
 const CAT_TABLE_ID = "tblQ2W7X4SLNfERIP";
 const YEAR_FIELD_ID = "fld4k3z7yAq8zQpfD";
 const CAT_TYPE_FIELD_ID = "fldiK7pB4M5DnbMRG";
+// Cats table "Fixed status" field. Only cats whose status is exactly "Fixed" count toward cats_fixed
+// (transfers marked "N/A Transferred" and anything else are left out).
+// The field ID is looked up from the base schema at runtime (see resolveFixedStatusFieldId).
+const FIXED_STATUS_VALUE = "Fixed";
+const TRANSFERRED_STATUS_VALUE = "N/A Transferred";
+let FIXED_STATUS_FIELD_ID = process.env.AIRTABLE_FIXED_STATUS_FIELD_ID || "";
 const APPOINTMENT_TABLE_ID = "tblOOJuOihxinb4K3";
 const APPOINTMENT_DATE_FIELD_ID = "fldp6Qhsgn7h17CvC";
 const APPOINTMENT_STATUS_FIELD_ID = "fldtkmgmeSxNIFfNc";
@@ -138,6 +144,46 @@ async function runAirtableTool(toolName, input) {
   return JSON.parse(stdout);
 }
 
+async function resolveFixedStatusFieldId() {
+  if (FIXED_STATUS_FIELD_ID) {
+    return FIXED_STATUS_FIELD_ID;
+  }
+
+  const token = process.env.AIRTABLE_TOKEN;
+  if (!token) {
+    console.warn("AIRTABLE_TOKEN is not set; can't look up the Fixed status field.");
+    return "";
+  }
+
+  try {
+    const response = await fetch(`https://api.airtable.com/v0/meta/bases/${BASE_ID}/tables`, {
+      headers: { Authorization: `Bearer ${token}` },
+    });
+    if (!response.ok) {
+      throw new Error(`schema request failed with ${response.status}`);
+    }
+
+    const { tables = [] } = await response.json();
+    const fields = tables.find((table) => table.id === CAT_TABLE_ID)?.fields || [];
+    const hasChoice = (field, name) =>
+      (field.options?.choices || []).some((choice) => choice.name === name);
+    const field =
+      fields.find((f) => hasChoice(f, TRANSFERRED_STATUS_VALUE) && hasChoice(f, FIXED_STATUS_VALUE)) ||
+      fields.find((f) => /^fixed\s*status$/i.test(f.name.trim()));
+
+    if (!field) {
+      throw new Error(`no field with a "${TRANSFERRED_STATUS_VALUE}" option in the cats table`);
+    }
+
+    console.log(`Using Fixed status field "${field.name}" (${field.id})`);
+    FIXED_STATUS_FIELD_ID = field.id;
+    return field.id;
+  } catch (error) {
+    console.warn(`Couldn't find the Fixed status field (${error.message}); skipping cats_fixed.`);
+    return "";
+  }
+}
+
 async function listAllCats() {
   const records = [];
   let cursor;
@@ -146,7 +192,7 @@ async function listAllCats() {
     const response = await runAirtableTool("list-records-for-table", {
       baseId: BASE_ID,
       tableId: CAT_TABLE_ID,
-      fieldIds: [YEAR_FIELD_ID, CAT_TYPE_FIELD_ID],
+      fieldIds: [YEAR_FIELD_ID, CAT_TYPE_FIELD_ID, ...(FIXED_STATUS_FIELD_ID ? [FIXED_STATUS_FIELD_ID] : [])],
       pageSize: PAGE_SIZE,
       ...(cursor ? { cursor } : {}),
     });
@@ -395,7 +441,37 @@ function buildMetrics(records, shelterluvEvents) {
     };
   });
 
-  return [...airtableMetrics, buildAdoptionMetric(shelterluvEvents)];
+  const catsFixedMetric = buildCatsFixedMetric(records, currentYear);
+  return [...airtableMetrics, ...(catsFixedMetric ? [catsFixedMetric] : []), buildAdoptionMetric(shelterluvEvents)];
+}
+
+function buildCatsFixedMetric(records, currentYear) {
+  if (!FIXED_STATUS_FIELD_ID) {
+    return null;
+  }
+
+  const value = records.filter((record) => {
+    const values = record.cellValuesByFieldId || {};
+    const year = Number.parseInt(values[YEAR_FIELD_ID], 10);
+    return (
+      Number.isInteger(year) &&
+      year >= CHART_START_YEAR &&
+      year <= currentYear &&
+      getFieldValueName(values[FIXED_STATUS_FIELD_ID]) === FIXED_STATUS_VALUE
+    );
+  }).length;
+
+  return {
+    key: "cats_fixed",
+    label: "Cats Fixed",
+    value,
+    source: {
+      baseId: BASE_ID,
+      tableId: CAT_TABLE_ID,
+      fixedStatusFieldId: FIXED_STATUS_FIELD_ID,
+      rule: `Count cats since ${CHART_START_YEAR} whose Fixed status is "${FIXED_STATUS_VALUE}" (any cat type; transfers marked N/A Transferred excluded)`,
+    },
+  };
 }
 
 function formatCompact(value) {
@@ -478,6 +554,7 @@ function buildYearlyChart(records) {
 
 async function main() {
   const generatedAt = new Date().toISOString();
+  await resolveFixedStatusFieldId();
   const [records, appointments, shelterluvEvents] = await Promise.all([
     listAllCats(),
     listAllAppointments(),

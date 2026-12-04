@@ -2027,8 +2027,9 @@
 
 .donate-option-grid {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 1.5rem;
+  margin-top: 1.25rem;
 }
 
 .donate-option-card {
@@ -2081,6 +2082,12 @@
 .donate-option-card a:hover {
   color: #234f93;
   text-decoration: none;
+}
+
+@media screen and (max-width: 1100px) {
+  .donate-option-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 }
 
 .donate-option-links {
@@ -2494,16 +2501,19 @@ html {
   margin-left: auto;
   margin-right: 0;
 }
-.donate-adoptions-stat{
+.donate-adoptions-stat,
+.donate-fixed-stat{
   display: flex;
   flex-direction: column;
   align-items: center;
   gap: 0.55rem;
 }
-.donate-adoptions-stat .donate-hero-number{
+.donate-adoptions-stat .donate-hero-number,
+.donate-fixed-stat .donate-hero-number{
   color: #285AA8;
 }
-.donate-adoptions-stat .donate-hero-label strong{
+.donate-adoptions-stat .donate-hero-label strong,
+.donate-fixed-stat .donate-hero-label strong{
   color: #0097A7;
 }
 .bac-stat{
@@ -3325,5 +3335,55 @@ a.vol-card:hover .vol-card-link span {
     flex: none;
     max-width: 100%;
     width: 100%;
+  }
+}
+
+/* Donate page: adoptions section with photo */
+
+.donate-adoptions {
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+}
+.donate-adoptions-copy {
+  flex: 1 1 0;
+}
+.donate-adoptions-photo {
+  display: block;
+  flex: 0 0 auto;
+  width: 280px;
+  max-width: 100%;
+  height: auto;
+  border-radius: 18px;
+}
+@media (max-width: 736px) {
+  .donate-adoptions {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1rem;
+  }
+  .donate-adoptions-photo {
+    width: 100%;
+    max-width: 360px;
+  }
+}
+
+.donate-adopted-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.75rem;
+  margin: 0 0 1.5rem;
+}
+.donate-adopted-grid img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  border-radius: 14px;
+}
+@media (max-width: 736px) {
+  .donate-adopted-grid {
+    grid-template-columns: repeat(2, 1fr);
   }
 }
