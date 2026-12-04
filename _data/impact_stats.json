@@ -51,6 +51,17 @@
       }
     },
     {
+      "key": "cats_fixed",
+      "label": "Cats Fixed",
+      "value": 8968,
+      "source": {
+        "baseId": "appklgrXgkT9hR2Ts",
+        "tableId": "tblQ2W7X4SLNfERIP",
+        "fixedStatusFieldId": "fldwIM7nCgdfbrzJ6",
+        "rule": "Count cats since 2022 whose S/N Status is \"Fixed\" (any cat type)"
+      }
+    },
+    {
       "key": "adoptions",
       "label": "Adoptions",
       "value": 1517,
