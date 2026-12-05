@@ -3338,36 +3338,6 @@ a.vol-card:hover .vol-card-link span {
   }
 }
 
-/* Donate page: adoptions section with photo */
-
-.donate-adoptions {
-  display: flex;
-  align-items: center;
-  gap: 2rem;
-}
-.donate-adoptions-copy {
-  flex: 1 1 0;
-}
-.donate-adoptions-photo {
-  display: block;
-  flex: 0 0 auto;
-  width: 280px;
-  max-width: 100%;
-  height: auto;
-  border-radius: 18px;
-}
-@media (max-width: 736px) {
-  .donate-adoptions {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 1rem;
-  }
-  .donate-adoptions-photo {
-    width: 100%;
-    max-width: 360px;
-  }
-}
-
 .donate-adopted-grid {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
@@ -3385,5 +3355,20 @@ a.vol-card:hover .vol-card-link span {
 @media (max-width: 736px) {
   .donate-adopted-grid {
     grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* Donate page: keep the right-column stats off the edge on desktop */
+@media (min-width: 781px) {
+  .donate-impact .bac-stats-donate .bac-stat {
+    padding-right: 3rem;
+  }
+  /* Center the stat on the heading + paragraph, not on the paragraph's bottom margin */
+  .donate-impact .donate-impact-copy > p:last-child {
+    margin-bottom: 0;
+  }
+  /* The "Our impact" kicker sits above the heading; offset so the stat lines up with the heading block */
+  .donate-impact:not(.donate-adoptions) .bac-stats-donate {
+    padding-top: 1.75rem;
   }
 }

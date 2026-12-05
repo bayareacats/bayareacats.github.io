@@ -28,11 +28,11 @@ title: Donate | Bay Area Cats
                     <div class="donate-hero-copy">
                         <p class="donate-kicker">Every gift saves lives</p>
                         <h2>Fix one cat.<br/>Change a whole colony.</h2>
-                        <p>Bay Area Cats is a volunteer-run, data-driven nonprofit dedicated to reducing cat overpopulation through prevention, rescue, and adoption. Your donation directly funds spay/neuter surgeries, veterinary care, and foster support for cats and kittens across Silicon Valley.</p>
-                        {% if cats_assisted_total %}
+                        <p>Bay Area Cats is a volunteer-run, data-driven nonprofit founded in 2022, dedicated to reducing cat overpopulation through prevention, rescue, and adoption. Your donation directly funds spay/neuter surgeries, veterinary care, and foster support for cats and kittens across Silicon Valley.</p>
+                        {% if cats_fixed_total %}
                         <div class="donate-hero-stat">
-                            <span class="donate-hero-number">{% include number.html n=cats_assisted_total %}</span>
-                            <span class="donate-hero-label"><strong>total cats assisted</strong> and counting,<br/>thanks to donors like you</span>
+                            <span class="donate-hero-number">{% include number.html n=cats_fixed_total %}</span>
+                            <span class="donate-hero-label"><strong>total cats spayed and neutered</strong>,<br/>thanks to donors like you</span>
                         </div>
                         {% endif %}
                     </div>
@@ -78,12 +78,12 @@ title: Donate | Bay Area Cats
                     <p>We track every cat. Since 2022 we've helped thousands across Santa Clara County and beyond. And we publish the numbers.</p>
                 </div>
 
-                {% if cats_fixed_total %}
+                {% if cats_assisted_total %}
                 <div class="bac-stats bac-stats-donate">
                     <div class="bac-stat donate-fixed-stat">
-                        <div class="donate-hero-number" id="fixed">{% include number.html n=cats_fixed_total %}</div>
+                        <div class="donate-hero-number" id="assisted">{% include number.html n=cats_assisted_total %}</div>
                         <div class="donate-hero-label">
-                            <strong>cats spayed and neutered</strong>
+                            <strong>total cats<br/>assisted</strong>
                         </div>
                     </div>
                 </div>
@@ -96,10 +96,10 @@ title: Donate | Bay Area Cats
 
                 {% if adoptions_total %}
                 <hr class="major" />
-                <section class="donate-proof donate-adoptions" id="adopted">
-                    <div class="donate-adoptions-copy">
+                <section class="donate-impact donate-proof donate-adoptions" id="adopted">
+                    <div class="donate-impact-copy">
                         <h3>Adoptions</h3>
-                        <p>We opened our adoption center in June 2025. Since then, we found loving homes for <strong>{% include number.html n=adoptions_total %} cats</strong>.</p>
+                        <p>We opened our adoption center in June 2025. Since then, we found loving homes for {% include number.html n=adoptions_total %} cats.</p>
                     </div>
                     <div class="bac-stats bac-stats-donate">
                         <div class="bac-stat donate-adoptions-stat">
