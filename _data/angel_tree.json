@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-05T21:45:39.439Z",
+  "generatedAt": "2026-12-06T21:39:03.265Z",
   "kittens": [
     {
       "id": "214655854",
@@ -34,35 +34,27 @@
       "sex": "Female"
     },
     {
-      "id": "215102718",
-      "name": "Katmai",
-      "photo": "https://new-s3.shelterluv.com/profile-pictures/5d07606fead5cb5348259a8032398c93/3fe8ee19306a1dabc632967ff7b71ff7.jpg",
-      "age_months": 2,
-      "intake": 1795334400,
-      "sex": "Female"
-    },
-    {
-      "id": "215102698",
-      "name": "JubJub",
-      "photo": "https://new-s3.shelterluv.com/profile-pictures/f5e28d07ad0ae6bb0ed4fdc02ff6d6d6/ada6e143193840b33bb4cc6ed93f1b2f.jpeg",
-      "age_months": 4,
-      "intake": 1795334400,
-      "sex": "Male"
-    },
-    {
-      "id": "215102699",
-      "name": "Tumtum",
-      "photo": "https://new-s3.shelterluv.com/profile-pictures/e75e5fd37048999e8bda790979edf786/dfabe3d31fa9d51645306c4398409c68.jpeg",
-      "age_months": 4,
-      "intake": 1795334400,
-      "sex": "Female"
-    },
-    {
       "id": "215125189",
       "name": "Clawde",
       "photo": "https://new-s3.shelterluv.com/profile-pictures/25c35a6864796b541f15bf9d45d6d9ae/b03a5db3015a69589b40ee1277041686.jpeg",
       "age_months": 5,
       "intake": 1795766400,
+      "sex": "Male"
+    },
+    {
+      "id": "215136112",
+      "name": "Gauge",
+      "photo": "https://new-s3.shelterluv.com/profile-pictures/0153bbd78974eb5728d0129dbf6a41b3/39e2ca7ba0e16da8ec298668241ab1cf.jpeg",
+      "age_months": 4,
+      "intake": 1796425177,
+      "sex": "Male"
+    },
+    {
+      "id": "215169793",
+      "name": "Maloney",
+      "photo": "https://new-s3.shelterluv.com/profile-pictures/b1fb97599cfec11aedd8c22de9ea0bb5/b30158daf6b0e924271105f86a5c6ced.JPEG",
+      "age_months": 5,
+      "intake": 1796538120,
       "sex": "Male"
     }
   ]
