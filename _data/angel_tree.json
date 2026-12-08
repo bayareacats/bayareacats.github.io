@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-06T21:39:03.265Z",
+  "generatedAt": "2026-12-08T03:23:57.471Z",
   "kittens": [
     {
       "id": "214655854",
@@ -12,7 +12,7 @@
     {
       "id": "215008673",
       "name": "Pumpkin",
-      "photo": "https://new-s3.shelterluv.com/profile-pictures/79cc2790183c4f296d5e345687e70b5b/572dabf999d2b5cbdce0bf7c11457271.jpeg",
+      "photo": "https://new-s3.shelterluv.com/profile-pictures/cebfd27cb22047b68d5a3b1052a14336/497ee37acdde0e04e871a2dc742729eb.jpg",
       "age_months": 3,
       "intake": 1794367082,
       "sex": "Male"
@@ -55,6 +55,14 @@
       "photo": "https://new-s3.shelterluv.com/profile-pictures/b1fb97599cfec11aedd8c22de9ea0bb5/b30158daf6b0e924271105f86a5c6ced.JPEG",
       "age_months": 5,
       "intake": 1796538120,
+      "sex": "Male"
+    },
+    {
+      "id": "215171265",
+      "name": "Tigger",
+      "photo": "https://new-s3.shelterluv.com/profile-pictures/a96d8404037da4546602080ca1c45ddc/7c10773c242d1a79b3f1df852de487b7.jpeg",
+      "age_months": 7,
+      "intake": 1796587265,
       "sex": "Male"
     }
   ]
