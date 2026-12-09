@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-08T03:23:57.471Z",
+  "generatedAt": "2026-12-09T00:34:34.465Z",
   "kittens": [
     {
       "id": "214655854",
@@ -8,14 +8,6 @@
       "age_months": 12,
       "intake": 1790875648,
       "sex": "Female"
-    },
-    {
-      "id": "215008673",
-      "name": "Pumpkin",
-      "photo": "https://new-s3.shelterluv.com/profile-pictures/cebfd27cb22047b68d5a3b1052a14336/497ee37acdde0e04e871a2dc742729eb.jpg",
-      "age_months": 3,
-      "intake": 1794367082,
-      "sex": "Male"
     },
     {
       "id": "215056621",
@@ -42,28 +34,36 @@
       "sex": "Male"
     },
     {
-      "id": "215136112",
-      "name": "Gauge",
-      "photo": "https://new-s3.shelterluv.com/profile-pictures/0153bbd78974eb5728d0129dbf6a41b3/39e2ca7ba0e16da8ec298668241ab1cf.jpeg",
-      "age_months": 4,
-      "intake": 1796425177,
-      "sex": "Male"
+      "id": "215133874",
+      "name": "Swatch",
+      "photo": "https://new-s3.shelterluv.com/profile-pictures/cc42a384e33f7641f55a9e0ead90807e/ebcc2bc3856bb57d4ff74dbba09b1e51.jpg",
+      "age_months": 3,
+      "intake": 1795939200,
+      "sex": "Female"
     },
     {
-      "id": "215169793",
-      "name": "Maloney",
-      "photo": "https://new-s3.shelterluv.com/profile-pictures/b1fb97599cfec11aedd8c22de9ea0bb5/b30158daf6b0e924271105f86a5c6ced.JPEG",
-      "age_months": 5,
-      "intake": 1796538120,
-      "sex": "Male"
+      "id": "215133879",
+      "name": "Bobble",
+      "photo": "https://new-s3.shelterluv.com/profile-pictures/95582cc0b7427cba047d07753a6acde1/19ca4290d495bc9467e427f39899c66a.jpg",
+      "age_months": 3,
+      "intake": 1795939200,
+      "sex": "Female"
     },
     {
-      "id": "215171265",
-      "name": "Tigger",
-      "photo": "https://new-s3.shelterluv.com/profile-pictures/a96d8404037da4546602080ca1c45ddc/7c10773c242d1a79b3f1df852de487b7.jpeg",
-      "age_months": 7,
-      "intake": 1796587265,
-      "sex": "Male"
+      "id": "215136075",
+      "name": "Lola",
+      "photo": "https://new-s3.shelterluv.com/profile-pictures/2fb1d907a7ffb398a6907ef3928575a0/43c14ba5dabf5e22e7f427cbd9896619.jpeg",
+      "age_months": 6,
+      "intake": 1795939200,
+      "sex": "Female"
+    },
+    {
+      "id": "215151854",
+      "name": "Aurelia",
+      "photo": "https://new-s3.shelterluv.com/profile-pictures/54fd9155a8801cc0a59fca145b752ae4/2189e54763bbfb8331d5b410ddc55a8f.jpeg",
+      "age_months": 3,
+      "intake": 1796255092,
+      "sex": "Female"
     }
   ]
 }
