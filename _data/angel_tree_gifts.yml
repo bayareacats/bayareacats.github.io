@@ -4,10 +4,15 @@
 #
 #   name:  what it is
 #   image: product photo (saved in images/wishes/)
-#   store: chewy, amazon, hide-and-scratch, or samsclub (which store the button opens)
-#   url:   optional link; defaults to that store's wishlist (required for samsclub)
+#   store: chewy, amazon, hide-and-scratch, samsclub, or givebutter (which store the button opens)
+#   url:   optional link; defaults to that store's wishlist (required for samsclub and givebutter)
 #   price: optional price shown under the name
 #   ship_to: optional shipping address shown under the button
+
+- name: A donation to cover a spay/neuter surgery
+  price: $155
+  store: givebutter
+  url: https://givebutter.com/gMYxJ0
 
 - name: Dyson V8 vacuum
   image: /images/wishes/dyson-v8.jpg

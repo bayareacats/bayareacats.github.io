@@ -191,8 +191,8 @@ share_description: Pick a cat off our angel tree and send their wish from our wi
     var gift = gifts.length ? gifts[k.index % gifts.length] : null;
     if (gift) {
       var storeKey = String(gift.store || '').toLowerCase();
-      var store = /amazon/.test(storeKey) ? 'amazon' : /hide|scratch/.test(storeKey) ? 'hidescratch' : /sam/.test(storeKey) ? 'samsclub' : 'chewy';
-      var storeName = { amazon: 'Amazon', hidescratch: 'Hide & Scratch', samsclub: "Sam's Club", chewy: 'Chewy' }[store];
+      var store = /amazon/.test(storeKey) ? 'amazon' : /hide|scratch/.test(storeKey) ? 'hidescratch' : /sam/.test(storeKey) ? 'samsclub' : /givebutter|donat/.test(storeKey) ? 'givebutter' : 'chewy';
+      var storeName = { amazon: 'Amazon', hidescratch: 'Hide & Scratch', samsclub: "Sam's Club", givebutter: 'Givebutter', chewy: 'Chewy' }[store];
       document.getElementById('angel-gift-label').textContent = k.name + ' wishes for';
       document.getElementById('angel-gift-name').textContent = gift.name;
       var gp = document.getElementById('angel-gift-price');
@@ -204,7 +204,7 @@ share_description: Pick a cat off our angel tree and send their wish from our wi
       if (gift.image) swapImage(gi, gift.image, gift.name);
       var gb = document.getElementById('angel-gift-button');
       gb.href = gift.url || giftData[store];
-      gb.textContent = 'Gift this on ' + storeName;
+      gb.textContent = store === 'givebutter' ? 'Donate on Givebutter' : 'Gift this on ' + storeName;
       gb.dataset.gift = gift.name;
       var gn = document.getElementById('angel-gift-note');
       gn.textContent = gift.ship_to ? 'Ship to ' + gift.ship_to : '';
