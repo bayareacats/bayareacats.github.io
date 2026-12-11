@@ -1,11 +1,11 @@
 {
-  "generatedAt": "2026-12-10T05:35:07.599Z",
+  "generatedAt": "2026-12-11T07:31:22.886Z",
   "pageName": "All Time--All Cities",
   "metrics": [
     {
       "key": "cats_assisted",
       "label": "Cats Assisted",
-      "value": 10818,
+      "value": 10862,
       "source": {
         "baseId": "appklgrXgkT9hR2Ts",
         "interfaceId": "pbd0Wf6B070Uofn2i",
@@ -17,7 +17,7 @@
     {
       "key": "tnr_cats",
       "label": "TNR Cats",
-      "value": 4783,
+      "value": 4786,
       "source": {
         "baseId": "appklgrXgkT9hR2Ts",
         "interfaceId": "pbd0Wf6B070Uofn2i",
@@ -29,7 +29,7 @@
     {
       "key": "rescued",
       "label": "Cats / Kittens Rescued",
-      "value": 2859,
+      "value": 2865,
       "source": {
         "baseId": "appklgrXgkT9hR2Ts",
         "interfaceId": "pbd0Wf6B070Uofn2i",
@@ -41,7 +41,7 @@
     {
       "key": "pets_fixed",
       "label": "Pets Fixed",
-      "value": 3054,
+      "value": 3089,
       "source": {
         "baseId": "appklgrXgkT9hR2Ts",
         "interfaceId": "pbd0Wf6B070Uofn2i",
@@ -53,7 +53,7 @@
     {
       "key": "cats_fixed",
       "label": "Cats Fixed",
-      "value": 9121,
+      "value": 9163,
       "source": {
         "baseId": "appklgrXgkT9hR2Ts",
         "tableId": "tblQ2W7X4SLNfERIP",
@@ -64,7 +64,7 @@
     {
       "key": "adoptions",
       "label": "Adoptions",
-      "value": 1537,
+      "value": 1539,
       "source": {
         "api": "Shelterluv",
         "endpoint": "/api/v1/events",
@@ -88,8 +88,12 @@
   "charts": {
     "yearlyCatTypes": {
       "title": "Cats Assisted Per Year",
-      "maxValue": 5500,
+      "maxValue": 6000,
       "yAxis": [
+        {
+          "value": 5500,
+          "label": "5.5k"
+        },
         {
           "value": 5000,
           "label": "5k"
@@ -160,23 +164,23 @@
           "segments": {
             "tnr": {
               "value": 431,
-              "height": 7.836363636363636
+              "height": 7.183333333333334
             },
             "rescued": {
               "value": 225,
-              "height": 4.090909090909091
+              "height": 3.75
             },
             "pet_spay_neuter": {
               "value": 6,
-              "height": 0.1090909090909091
+              "height": 0.1
             },
             "other_service": {
               "value": 5,
-              "height": 0.09090909090909091
+              "height": 0.08333333333333334
             }
           },
           "label": "667",
-          "height": 12.127272727272727
+          "height": 11.116666666666667
         },
         {
           "year": 2023,
@@ -184,23 +188,23 @@
           "segments": {
             "tnr": {
               "value": 501,
-              "height": 9.10909090909091
+              "height": 8.35
             },
             "rescued": {
               "value": 237,
-              "height": 4.309090909090909
+              "height": 3.95
             },
             "pet_spay_neuter": {
               "value": 232,
-              "height": 4.218181818181818
+              "height": 3.8666666666666667
             },
             "other_service": {
               "value": 24,
-              "height": 0.4363636363636364
+              "height": 0.4
             }
           },
           "label": "994",
-          "height": 18.072727272727274
+          "height": 16.566666666666666
         },
         {
           "year": 2024,
@@ -208,23 +212,23 @@
           "segments": {
             "tnr": {
               "value": 754,
-              "height": 13.709090909090909
+              "height": 12.566666666666668
             },
             "rescued": {
               "value": 120,
-              "height": 2.181818181818182
+              "height": 2
             },
             "pet_spay_neuter": {
               "value": 167,
-              "height": 3.036363636363636
+              "height": 2.7833333333333337
             },
             "other_service": {
               "value": 9,
-              "height": 0.16363636363636364
+              "height": 0.15
             }
           },
           "label": "1.05k",
-          "height": 19.090909090909093
+          "height": 17.5
         },
         {
           "year": 2025,
@@ -232,47 +236,47 @@
           "segments": {
             "tnr": {
               "value": 1337,
-              "height": 24.30909090909091
+              "height": 22.28333333333333
             },
             "rescued": {
               "value": 601,
-              "height": 10.927272727272728
+              "height": 10.016666666666667
             },
             "pet_spay_neuter": {
               "value": 641,
-              "height": 11.654545454545454
+              "height": 10.683333333333334
             },
             "other_service": {
               "value": 33,
-              "height": 0.6
+              "height": 0.5499999999999999
             }
           },
           "label": "2.612k",
-          "height": 47.49090909090909
+          "height": 43.53333333333333
         },
         {
           "year": 2026,
-          "total": 5495,
+          "total": 5539,
           "segments": {
             "tnr": {
-              "value": 1760,
-              "height": 32
+              "value": 1763,
+              "height": 29.383333333333333
             },
             "rescued": {
-              "value": 1676,
-              "height": 30.472727272727273
+              "value": 1682,
+              "height": 28.03333333333333
             },
             "pet_spay_neuter": {
-              "value": 2008,
-              "height": 36.50909090909091
+              "value": 2043,
+              "height": 34.050000000000004
             },
             "other_service": {
               "value": 51,
-              "height": 0.9272727272727272
+              "height": 0.8500000000000001
             }
           },
-          "label": "5.495k",
-          "height": 99.90909090909092
+          "label": "5.539k",
+          "height": 92.31666666666666
         }
       ]
     }
