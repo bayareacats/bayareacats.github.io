@@ -6,7 +6,7 @@
 //   SHELTERLUV_API_KEY=key_xxx node scripts/update-angel-tree.mjs
 //
 // Picks the longest residents: adoptable cats with a photo, earliest intake first.
-// Optional: ANGEL_TREE_COUNT  how many cats to put on the tree (default 8)
+// Optional: ANGEL_TREE_COUNT  how many cats to put on the tree (default 9, one per wish)
 
 import { mkdir, writeFile } from "node:fs/promises";
 import { dirname, resolve } from "node:path";
@@ -14,7 +14,7 @@ import { dirname, resolve } from "node:path";
 const SHELTERLUV_API_BASE_URL = "https://www.shelterluv.com/api/v1";
 const PAGE_SIZE = 100;
 const OUTPUT_FILE = resolve("_data/angel_tree.json");
-const COUNT = Number.parseInt(process.env.ANGEL_TREE_COUNT || "8", 10);
+const COUNT = Number.parseInt(process.env.ANGEL_TREE_COUNT || "9", 10);
 
 async function fetchShelterluvJson(path, query = {}) {
   const apiKey = process.env.SHELTERLUV_API_KEY;

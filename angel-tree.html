@@ -56,6 +56,7 @@ share_description: Pick a cat off our angel tree and send their wish from our wi
                 </div>
             </div>
             <a class="petco-action-button angel-tree-link" id="angel-gift-button" data-dest="gift" href="#" target="_blank" rel="noopener"></a>
+            <p class="angel-gift-note" id="angel-gift-note" hidden></p>
         </div>
 
         <div class="angel-dialog-more">
@@ -190,8 +191,8 @@ share_description: Pick a cat off our angel tree and send their wish from our wi
     var gift = gifts.length ? gifts[k.index % gifts.length] : null;
     if (gift) {
       var storeKey = String(gift.store || '').toLowerCase();
-      var store = /amazon/.test(storeKey) ? 'amazon' : /hide|scratch/.test(storeKey) ? 'hidescratch' : 'chewy';
-      var storeName = { amazon: 'Amazon', hidescratch: 'Hide & Scratch', chewy: 'Chewy' }[store];
+      var store = /amazon/.test(storeKey) ? 'amazon' : /hide|scratch/.test(storeKey) ? 'hidescratch' : /sam/.test(storeKey) ? 'samsclub' : 'chewy';
+      var storeName = { amazon: 'Amazon', hidescratch: 'Hide & Scratch', samsclub: "Sam's Club", chewy: 'Chewy' }[store];
       document.getElementById('angel-gift-label').textContent = k.name + ' wishes for';
       document.getElementById('angel-gift-name').textContent = gift.name;
       var gp = document.getElementById('angel-gift-price');
@@ -205,6 +206,9 @@ share_description: Pick a cat off our angel tree and send their wish from our wi
       gb.href = gift.url || giftData[store];
       gb.textContent = 'Gift this on ' + storeName;
       gb.dataset.gift = gift.name;
+      var gn = document.getElementById('angel-gift-note');
+      gn.textContent = gift.ship_to ? 'Ship to ' + gift.ship_to : '';
+      gn.hidden = !gift.ship_to;
       giftBox.hidden = false;
     } else {
       giftBox.hidden = true;

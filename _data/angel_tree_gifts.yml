@@ -4,8 +4,25 @@
 #
 #   name:  what it is
 #   image: product photo (saved in images/wishes/)
-#   store: chewy, amazon, or hide-and-scratch (which list the button opens)
-#   url:   optional link; defaults to that store's wishlist
+#   store: chewy, amazon, hide-and-scratch, or samsclub (which store the button opens)
+#   url:   optional link; defaults to that store's wishlist (required for samsclub)
+#   price: optional price shown under the name
+#   ship_to: optional shipping address shown under the button
+
+- name: Dyson V8 vacuum
+  image: /images/wishes/dyson-v8.jpg
+  store: amazon
+  url: https://www.amazon.com/dp/B0GT2DG9SK/?coliid=I1OTHP896XTSO3&colid=16OGXP39LDHMY&psc=1
+
+- name: Cardboard carriers
+  image: /images/wishes/cardboard-carriers.jpg
+  store: amazon
+
+- name: Storage shelves
+  image: https://i5.samsclubimages.com/asr/0e423a92-4a93-4f14-9431-1d656ce2cfb5.7d16469435d731036e06ff1a26f79ccd.jpeg?odnWidth=400&odnHeight=400
+  store: samsclub
+  url: https://www.samsclub.com/ip/seville-classics-5-tier-shelf-60-x24-x76/13609718252
+  ship_to: Bay Area Cats, 160 E El Camino Real, Sunnyvale
 
 - name: Scratching post
   image: /images/wishes/frisco-21in-sisal-post.jpg
@@ -22,10 +39,6 @@
 - name: Hide & Scratch box
   image: /images/wishes/hide-and-scratch-box.jpg
   store: hide-and-scratch
-
-- name: Cardboard carriers
-  image: /images/wishes/cardboard-carriers.jpg
-  store: amazon
 
 - name: Feather wands
   image: /images/wishes/feather-wand-toys.jpg
