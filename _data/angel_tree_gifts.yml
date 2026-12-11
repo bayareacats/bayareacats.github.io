@@ -9,7 +9,7 @@
 #   price: optional price shown under the name
 #   ship_to: optional shipping address shown under the button
 
-- name: A $155 donation
+- name: A $155 donation to cover a spay/neuter surgery
   store: givebutter
   url: https://givebutter.com/gMYxJ0
 
