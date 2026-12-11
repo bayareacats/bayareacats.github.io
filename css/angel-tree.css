@@ -305,6 +305,11 @@
   color: #333;
 }
 
+/* Wishes without a photo (like the donation) get more room around the text. */
+.angel-gift-image[hidden] + .angel-gift-text {
+  padding: 0.9rem 0.25rem;
+}
+
 .angel-gift-price {
   margin: 0.2rem 0 0 0;
   color: #777;
