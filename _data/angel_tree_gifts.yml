@@ -22,12 +22,6 @@
   image: /images/wishes/cardboard-carriers.jpg
   store: amazon
 
-- name: Storage shelves
-  image: https://i5.samsclubimages.com/asr/0e423a92-4a93-4f14-9431-1d656ce2cfb5.7d16469435d731036e06ff1a26f79ccd.jpeg?odnWidth=400&odnHeight=400
-  store: samsclub
-  url: https://www.samsclub.com/ip/seville-classics-5-tier-shelf-60-x24-x76/13609718252
-  ship_to: Bay Area Cats, 160 E El Camino Real, Sunnyvale
-
 - name: Scratching post
   image: /images/wishes/frisco-21in-sisal-post.jpg
   store: chewy
