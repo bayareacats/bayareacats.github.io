@@ -1,11 +1,11 @@
 {
-  "generatedAt": "2026-12-16T07:19:57.802Z",
+  "generatedAt": "2026-12-16T22:32:25.082Z",
   "pageName": "All Time--All Cities",
   "metrics": [
     {
       "key": "cats_assisted",
       "label": "Cats Assisted",
-      "value": 11021,
+      "value": 11020,
       "source": {
         "baseId": "appklgrXgkT9hR2Ts",
         "interfaceId": "pbd0Wf6B070Uofn2i",
@@ -17,7 +17,7 @@
     {
       "key": "tnr_cats",
       "label": "TNR Cats",
-      "value": 4861,
+      "value": 4862,
       "source": {
         "baseId": "appklgrXgkT9hR2Ts",
         "interfaceId": "pbd0Wf6B070Uofn2i",
@@ -29,7 +29,7 @@
     {
       "key": "rescued",
       "label": "Cats / Kittens Rescued",
-      "value": 2881,
+      "value": 2879,
       "source": {
         "baseId": "appklgrXgkT9hR2Ts",
         "interfaceId": "pbd0Wf6B070Uofn2i",
@@ -53,7 +53,7 @@
     {
       "key": "cats_fixed",
       "label": "Cats Fixed",
-      "value": 9322,
+      "value": 9323,
       "source": {
         "baseId": "appklgrXgkT9hR2Ts",
         "tableId": "tblQ2W7X4SLNfERIP",
@@ -64,7 +64,7 @@
     {
       "key": "adoptions",
       "label": "Adoptions",
-      "value": 1548,
+      "value": 1549,
       "source": {
         "api": "Shelterluv",
         "endpoint": "/api/v1/events",
@@ -256,15 +256,15 @@
         },
         {
           "year": 2026,
-          "total": 5698,
+          "total": 5697,
           "segments": {
             "tnr": {
-              "value": 1838,
-              "height": 30.633333333333333
+              "value": 1839,
+              "height": 30.65
             },
             "rescued": {
-              "value": 1698,
-              "height": 28.299999999999997
+              "value": 1696,
+              "height": 28.26666666666667
             },
             "pet_spay_neuter": {
               "value": 2108,
@@ -275,8 +275,8 @@
               "height": 0.8999999999999999
             }
           },
-          "label": "5.698k",
-          "height": 94.96666666666667
+          "label": "5.697k",
+          "height": 94.95
         }
       ]
     }
