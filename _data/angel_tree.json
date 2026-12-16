@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-15T11:14:28.985Z",
+  "generatedAt": "2026-12-16T06:55:10.387Z",
   "kittens": [
     {
       "id": "215056621",
@@ -12,7 +12,7 @@
     {
       "id": "215136075",
       "name": "Lola",
-      "photo": "https://new-s3.shelterluv.com/profile-pictures/2fb1d907a7ffb398a6907ef3928575a0/43c14ba5dabf5e22e7f427cbd9896619.jpeg",
+      "photo": "https://new-s3.shelterluv.com/profile-pictures/d196bee8cd98f801f0b52e3a004fb189/6f3e85886f6de32a5ea7d1bddc06a1a8.jpg",
       "age_months": 7,
       "intake": 1795939200,
       "sex": "Female"
@@ -44,17 +44,9 @@
     {
       "id": "215171789",
       "name": "Wyatt",
-      "photo": "https://new-s3.shelterluv.com/profile-pictures/376ea2e6960d4c32514a096edd9fd99e/1520c8bc04b9733ef5782a77f087b0e7.jpeg",
+      "photo": "https://new-s3.shelterluv.com/profile-pictures/df6ea26b25f79a4b0530d53d89da7e1d/89082e7e765db6f3298c05e4784e413e.jpg",
       "age_months": 2,
       "intake": 1796595302,
-      "sex": "Male"
-    },
-    {
-      "id": "215172410",
-      "name": "Gildor",
-      "photo": "https://new-s3.shelterluv.com/profile-pictures/23a1f1edc3d7394161b02fa11c952795/e7da45b31e47a47264c65dfc40f803cb.jpg",
-      "age_months": 3,
-      "intake": 1796612303,
       "sex": "Male"
     },
     {
@@ -69,6 +61,14 @@
       "id": "215189148",
       "name": "Patricia",
       "photo": "https://new-s3.shelterluv.com/profile-pictures/a8c98178f365de1174046c78af0176a6/b1263688cc659701b4a49718e8a20302.png",
+      "age_months": 2,
+      "intake": 1796630400,
+      "sex": "Female"
+    },
+    {
+      "id": "215189150",
+      "name": "Sandra",
+      "photo": "https://new-s3.shelterluv.com/profile-pictures/63b2a82fa63d26ea96cf6cbaafcbe175/edfa54219a78f0f3c806b3b31b83276d.png",
       "age_months": 2,
       "intake": 1796630400,
       "sex": "Female"
