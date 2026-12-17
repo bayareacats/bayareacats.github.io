@@ -1,11 +1,11 @@
 {
-  "generatedAt": "2026-12-16T22:32:25.082Z",
+  "generatedAt": "2026-12-17T19:36:43.897Z",
   "pageName": "All Time--All Cities",
   "metrics": [
     {
       "key": "cats_assisted",
       "label": "Cats Assisted",
-      "value": 11020,
+      "value": 11111,
       "source": {
         "baseId": "appklgrXgkT9hR2Ts",
         "interfaceId": "pbd0Wf6B070Uofn2i",
@@ -17,7 +17,7 @@
     {
       "key": "tnr_cats",
       "label": "TNR Cats",
-      "value": 4862,
+      "value": 4892,
       "source": {
         "baseId": "appklgrXgkT9hR2Ts",
         "interfaceId": "pbd0Wf6B070Uofn2i",
@@ -29,7 +29,7 @@
     {
       "key": "rescued",
       "label": "Cats / Kittens Rescued",
-      "value": 2879,
+      "value": 2892,
       "source": {
         "baseId": "appklgrXgkT9hR2Ts",
         "interfaceId": "pbd0Wf6B070Uofn2i",
@@ -41,7 +41,7 @@
     {
       "key": "pets_fixed",
       "label": "Pets Fixed",
-      "value": 3154,
+      "value": 3210,
       "source": {
         "baseId": "appklgrXgkT9hR2Ts",
         "interfaceId": "pbd0Wf6B070Uofn2i",
@@ -53,7 +53,7 @@
     {
       "key": "cats_fixed",
       "label": "Cats Fixed",
-      "value": 9323,
+      "value": 9426,
       "source": {
         "baseId": "appklgrXgkT9hR2Ts",
         "tableId": "tblQ2W7X4SLNfERIP",
@@ -64,7 +64,7 @@
     {
       "key": "adoptions",
       "label": "Adoptions",
-      "value": 1549,
+      "value": 1553,
       "source": {
         "api": "Shelterluv",
         "endpoint": "/api/v1/events",
@@ -256,27 +256,27 @@
         },
         {
           "year": 2026,
-          "total": 5697,
+          "total": 5788,
           "segments": {
             "tnr": {
-              "value": 1839,
-              "height": 30.65
+              "value": 1869,
+              "height": 31.15
             },
             "rescued": {
-              "value": 1696,
-              "height": 28.26666666666667
+              "value": 1709,
+              "height": 28.483333333333334
             },
             "pet_spay_neuter": {
-              "value": 2108,
-              "height": 35.13333333333333
+              "value": 2164,
+              "height": 36.06666666666667
             },
             "other_service": {
-              "value": 54,
-              "height": 0.8999999999999999
+              "value": 46,
+              "height": 0.7666666666666666
             }
           },
-          "label": "5.697k",
-          "height": 94.95
+          "label": "5.788k",
+          "height": 96.46666666666667
         }
       ]
     }
