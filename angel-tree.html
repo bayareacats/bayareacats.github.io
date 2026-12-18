@@ -85,16 +85,37 @@ share_description: Pick a cat off our angel tree and send their wish from our wi
   var giftData = { gifts: [] };
   try { giftData = JSON.parse(document.getElementById('angel-tree-gifts').textContent) || giftData; } catch (e) {}
   var gifts = (giftData.gifts || []).filter(function (g) { return g && g.name; });
-  var MAX_ORNAMENTS = 10;
+  var MAX_ORNAMENTS = 14;
   var all = (data.kittens || []).filter(function (k) { return k && k.name && k.photo; });
   all.forEach(function (k) { k.name = String(k.name).replace(/\s*\([^)]*\)/g, '').replace(/\s+/g, ' ').trim(); });
-  // Show a different random set of kittens on each visit when there are more than fit.
-  var pool = all.slice();
-  for (var si = pool.length - 1; si > 0; si--) {
-    var sj = Math.floor(Math.random() * (si + 1));
-    var tmp = pool[si]; pool[si] = pool[sj]; pool[sj] = tmp;
+  function shuffle(list) {
+    for (var si = list.length - 1; si > 0; si--) {
+      var sj = Math.floor(Math.random() * (si + 1));
+      var tmp = list[si]; list[si] = list[sj]; list[sj] = tmp;
+    }
+    return list;
   }
-  var kittens = pool.slice(0, MAX_ORNAMENTS);
+
+  // Cats with SpongeBob names get the SpongeBob wishes (theme: spongebob).
+  var SPONGEBOB_NAMES = /\b(sponge\s?bob|patrick|squidward|squilliam|sandy|gary|plankton|karen|krabs|krabby|krusty|pearl|puff|larry|bubble bass|mermaid man|barnacle boy|bikini bottom)\b/i;
+  var themedGifts = shuffle(gifts.filter(function (g) { return /spongebob/i.test(g.theme || ''); }));
+  var plainGifts = shuffle(gifts.filter(function (g) { return !/spongebob/i.test(g.theme || ''); }));
+  all.forEach(function (k) { k.spongebob = SPONGEBOB_NAMES.test(k.name); });
+
+  // A different random set of cats on every visit. SpongeBob cats always get a
+  // spot (one per SpongeBob wish) so those wishes show up.
+  var themedCats = shuffle(all.filter(function (k) { return k.spongebob; })).slice(0, themedGifts.length);
+  var otherCats = shuffle(all.filter(function (k) { return themedCats.indexOf(k) < 0; }));
+  var kittens = shuffle(themedCats.concat(otherCats).slice(0, MAX_ORNAMENTS));
+
+  // Hand out wishes: SpongeBob cats get SpongeBob wishes, everyone else gets
+  // the rest, so every wish gets a turn across visits.
+  var ti = 0, pi = 0;
+  kittens.forEach(function (k) {
+    if (k.spongebob && ti < themedGifts.length) k.gift = themedGifts[ti++];
+    else if (plainGifts.length) k.gift = plainGifts[pi++ % plainGifts.length];
+    else k.gift = null;
+  });
 
   var more = document.getElementById('angel-tree-more');
 
@@ -188,7 +209,7 @@ share_description: Pick a cat off our angel tree and send their wish from our wi
     document.getElementById('angel-dialog-title').textContent = 'Be ' + k.name + "'s angel";
     document.getElementById('angel-dialog-meta').textContent = ageText(k);
     var giftBox = document.getElementById('angel-gift');
-    var gift = gifts.length ? gifts[k.index % gifts.length] : null;
+    var gift = k.gift;
     if (gift) {
       var storeKey = String(gift.store || '').toLowerCase();
       var store = /amazon/.test(storeKey) ? 'amazon' : /hide|scratch/.test(storeKey) ? 'hidescratch' : /sam/.test(storeKey) ? 'samsclub' : /givebutter|donat/.test(storeKey) ? 'givebutter' : 'chewy';
@@ -215,11 +236,19 @@ share_description: Pick a cat off our angel tree and send their wish from our wi
     }
     var adopt = document.getElementById('angel-dialog-adopt');
     adopt.innerHTML = '';
-    adopt.appendChild(document.createTextNode('Want to adopt ' + k.name + '? '));
     var a = document.createElement('a');
-    a.href = k.url || '/adoptions';
-    if (k.url) { a.target = '_blank'; a.rel = 'noopener'; }
-    a.textContent = 'Meet ' + k.name;
+    if (k.adoptable === false) {
+      // In foster and not up for adoption yet.
+      adopt.appendChild(document.createTextNode(k.name + ' is in foster care and not up for adoption yet.'));
+      a.href = '/adoptions';
+      a.textContent = 'Meet cats ready now';
+    } else {
+      adopt.appendChild(document.createTextNode('Want to adopt ' + k.name + '?'));
+      a.href = k.url || '/adoptions';
+      if (k.url) { a.target = '_blank'; a.rel = 'noopener'; }
+      a.textContent = 'Meet ' + k.name;
+    }
+    adopt.appendChild(document.createElement('br'));
     adopt.appendChild(a);
     dialog.dataset.kitten = k.name;
     if (typeof dialog.showModal === 'function') dialog.showModal();

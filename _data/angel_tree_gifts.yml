@@ -8,15 +8,16 @@
 #   url:   optional link; defaults to that store's wishlist (required for samsclub and givebutter)
 #   price: optional price shown under the name
 #   ship_to: optional shipping address shown under the button
+#   theme: optional; spongebob wishes only go to SpongeBob-named cats
+#          (names are listed in angel-tree.html, SPONGEBOB_NAMES)
 
 - name: A $155 donation to cover a spay/neuter surgery
   store: givebutter
   url: https://givebutter.com/CCHEZp
 
-- name: Dyson V8 vacuum
-  image: /images/wishes/dyson-v8.jpg
+- name: Spin mop and bucket
+  image: /images/wishes/spin-mop-bucket.jpg
   store: amazon
-  url: https://www.amazon.com/dp/B0GT2DG9SK/?coliid=I1OTHP896XTSO3&colid=16OGXP39LDHMY&psc=1
 
 - name: Cardboard carriers
   image: /images/wishes/cardboard-carriers.jpg
@@ -45,3 +46,27 @@
 - name: Beds & blankets
   image: /images/wishes/crate-pads.jpg
   store: amazon
+
+- name: Pineapple cat bed
+  image: /images/wishes/pineapple-cat-bed.jpg
+  store: amazon
+  theme: spongebob
+
+- name: Heating pad
+  image: /images/wishes/heating-pad.jpg
+  store: amazon
+
+- name: SpongeBob jellyfish teaser wand
+  image: /images/wishes/spongebob-jellyfish-teaser.jpg
+  store: amazon
+  theme: spongebob
+
+- name: SpongeBob jellyfish play tunnel
+  image: /images/wishes/spongebob-jellyfish-tunnel.jpg
+  store: amazon
+  theme: spongebob
+
+- name: SpongeBob Krusty Krab catnip toys
+  image: /images/wishes/spongebob-krusty-krab-plush.jpg
+  store: amazon
+  theme: spongebob
