@@ -1,0 +1,55 @@
+{%- comment -%}
+Minimal layout for tracked short links (e.g. /flyer, /survey).
+Loads only Google Analytics, logs one event, then redirects as soon as GA
+confirms the event was sent (capped at max_wait_ms). Set in front matter:
+  redirect_url:    where to send the visitor (relative or absolute)
+  gtag_event_name: GA event to log (defaults to "redirected")
+{%- endcomment -%}
+{%- assign redirect_url = page.redirect_url -%}
+{%- unless redirect_url contains '://' -%}
+  {%- assign redirect_url = redirect_url | relative_url -%}
+{%- endunless -%}
+{%- assign gtag_event_name = page.gtag_event_name | default: 'redirected' -%}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>{{ page.title | default: site.title }}</title>
+  <link rel="canonical" href="{{ redirect_url }}">
+  <noscript><meta http-equiv="refresh" content="0; url={{ redirect_url }}"></noscript>
+  <script>
+    (function () {
+      var redirectUrl = {{ redirect_url | jsonify }};
+      var maxWaitMs = 1000;
+      var done = false;
+
+      // replace() keeps this page out of history, so Back doesn't bounce the visitor forward again.
+      window.__bacGo = function () {
+        if (done) return;
+        done = true;
+        window.location.replace(redirectUrl);
+      };
+      setTimeout(window.__bacGo, maxWaitMs);
+
+      window.dataLayer = window.dataLayer || [];
+      window.gtag = function () { dataLayer.push(arguments); };
+      gtag('js', new Date());
+      gtag('config', 'G-EFGGZ0CZBZ');
+      gtag('config', 'AW-18582544904');
+      gtag('event', {{ gtag_event_name | jsonify }}, {
+        transport_type: 'beacon',
+        event_callback: window.__bacGo,
+        event_timeout: maxWaitMs - 100
+      });
+    })();
+  </script>
+  <!-- If GA is blocked (ad blockers), redirect immediately instead of waiting out the cap. -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-EFGGZ0CZBZ" onerror="window.__bacGo()"></script>
+  <style>body{font-family:system-ui,sans-serif;margin:3em auto;max-width:30em;padding:0 1em;color:#555}</style>
+</head>
+<body>
+  <p>Taking you there&hellip; If nothing happens, <a href="{{ redirect_url }}">tap here</a>.</p>
+</body>
+</html>
