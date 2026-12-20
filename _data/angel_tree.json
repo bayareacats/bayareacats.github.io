@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-19T18:09:31.077Z",
+  "generatedAt": "2026-12-20T18:11:10.503Z",
   "kittens": [
     {
       "id": "215056621",
@@ -11,119 +11,11 @@
       "adoptable": true
     },
     {
-      "id": "215136075",
-      "name": "Lola",
-      "photo": "https://new-s3.shelterluv.com/profile-pictures/d196bee8cd98f801f0b52e3a004fb189/6f3e85886f6de32a5ea7d1bddc06a1a8.jpg",
-      "age_months": 8,
-      "intake": 1795939200,
-      "sex": "Female",
-      "adoptable": true
-    },
-    {
-      "id": "215152538",
-      "name": "Fuchsia",
-      "photo": "https://new-s3.shelterluv.com/profile-pictures/1fb5d4e1e0beb4bd4aa36d4e1969ef27/7f4ecec2d98e673e9d6d3b4fc8b69856.jpg",
-      "age_months": 4,
-      "intake": 1796274484,
-      "sex": "Female",
-      "adoptable": true
-    },
-    {
       "id": "215152544",
       "name": "Lupine",
-      "photo": "https://new-s3.shelterluv.com/profile-pictures/5578d7decec3e025ea50bb70eea0b232/c36326689020d4826532ffc2e8d7e6ce.jpeg",
+      "photo": "https://new-s3.shelterluv.com/profile-pictures/86f562713166b6228a83cd2d4c363b9c/5f01a207e9f30e67554a17b82ffdc60c.png",
       "age_months": 12,
       "intake": 1796274929,
-      "sex": "Female",
-      "adoptable": true
-    },
-    {
-      "id": "215169793",
-      "name": "Maloney",
-      "photo": "https://new-s3.shelterluv.com/profile-pictures/d91297691e639994215020320889fbd7/1b546d60675500260cc3569bd986e9f7.jpg",
-      "age_months": 5,
-      "intake": 1796538120,
-      "sex": "Male",
-      "adoptable": true
-    },
-    {
-      "id": "215171789",
-      "name": "Wyatt",
-      "photo": "https://new-s3.shelterluv.com/profile-pictures/df6ea26b25f79a4b0530d53d89da7e1d/89082e7e765db6f3298c05e4784e413e.jpg",
-      "age_months": 2,
-      "intake": 1796595302,
-      "sex": "Male",
-      "adoptable": true
-    },
-    {
-      "id": "215172426",
-      "name": "Venice",
-      "photo": "https://new-s3.shelterluv.com/profile-pictures/235ea6156d06c7b3920cab3b51daf233/536be00f83bb0536e1983eff47abb878.jpg",
-      "age_months": 3,
-      "intake": 1796613064,
-      "sex": "Female",
-      "adoptable": true
-    },
-    {
-      "id": "215189148",
-      "name": "Patricia",
-      "photo": "https://new-s3.shelterluv.com/profile-pictures/d19cbd5be041622b927e026cee7acfaa/81597e1839454b112cf6016f6715543f.jpeg",
-      "age_months": 2,
-      "intake": 1796630400,
-      "sex": "Female",
-      "adoptable": true
-    },
-    {
-      "id": "215189150",
-      "name": "Sandra",
-      "photo": "https://new-s3.shelterluv.com/profile-pictures/1b9c1cbdfd63dbcaba788e8a0d65bec2/b88fd76021089b40b84c8fd8ec1ed198.jpeg",
-      "age_months": 2,
-      "intake": 1796630400,
-      "sex": "Female",
-      "adoptable": true
-    },
-    {
-      "id": "215211231",
-      "name": "Cocoa",
-      "photo": "https://new-s3.shelterluv.com/profile-pictures/2a1351062bf53d718f38d40ee8fe2d5d/50e6751d1b2c9e939276ee0b1b4cb12c.jpg",
-      "age_months": 2,
-      "intake": 1796875367,
-      "sex": "Male",
-      "adoptable": true
-    },
-    {
-      "id": "215211233",
-      "name": "Eggnog",
-      "photo": "https://new-s3.shelterluv.com/profile-pictures/f994ec517eb4f24e5fd3f21cf872a64b/798adf8bf259fa262845c58f7fe20499.jpg",
-      "age_months": 2,
-      "intake": 1796875367,
-      "sex": "Female",
-      "adoptable": true
-    },
-    {
-      "id": "215211230",
-      "name": "Cider",
-      "photo": "https://new-s3.shelterluv.com/profile-pictures/95271583e97824a7c00739bd9b8cb7ba/68b06e1aaef57f63928e53e2909705d8.jpg",
-      "age_months": 2,
-      "intake": 1796875367,
-      "sex": "Male",
-      "adoptable": true
-    },
-    {
-      "id": "215211235",
-      "name": "Peppermint",
-      "photo": "https://new-s3.shelterluv.com/profile-pictures/29f1afdbe96243a6d821b3e617c58ca7/e1ed362370f0d38a771b7b5c43b80260.jpg",
-      "age_months": 2,
-      "intake": 1796875367,
-      "sex": "Female",
-      "adoptable": true
-    },
-    {
-      "id": "215223317",
-      "name": "Dancer",
-      "photo": "https://new-s3.shelterluv.com/profile-pictures/28ff9c80fac9208fc66bebcdf58df247/e4923f44a4b0c02d04c8c7dcb8f7ffce.jpg",
-      "age_months": 2,
-      "intake": 1796963667,
       "sex": "Female",
       "adoptable": true
     },
@@ -133,42 +25,6 @@
       "photo": "https://new-s3.shelterluv.com/profile-pictures/36376f486e4e7bc3bc9dbce02d06bf20/143cc61fe0742032ecaa5c17f414dcde.jpg",
       "age_months": 13,
       "intake": 1797038543,
-      "sex": "Female",
-      "adoptable": true
-    },
-    {
-      "id": "215231618",
-      "name": "Willow",
-      "photo": "https://new-s3.shelterluv.com/profile-pictures/795a8265df4341ac888ce0bd2acb0504/a0e8494da4f1f7546141ca1a169ca83f.jpeg",
-      "age_months": 2,
-      "intake": 1797125461,
-      "sex": "Female",
-      "adoptable": true
-    },
-    {
-      "id": "215152423",
-      "name": "Fern",
-      "photo": "https://new-s3.shelterluv.com/profile-pictures/db62f5c61a3da83823e518c1d923019e/2f620788c6a2f0f2debca53e33cccd66.jpeg",
-      "age_months": 3,
-      "intake": 1797648992,
-      "sex": "Female",
-      "adoptable": true
-    },
-    {
-      "id": "215234312",
-      "name": "Freddie",
-      "photo": "https://new-s3.shelterluv.com/profile-pictures/bdb3b20324f79642795de5f4379d6567/17426a1ef50edb17143f67f22995bd88.jpg",
-      "age_months": 3,
-      "intake": 1797653348,
-      "sex": "Male",
-      "adoptable": true
-    },
-    {
-      "id": "215234313",
-      "name": "Elsie",
-      "photo": "https://new-s3.shelterluv.com/profile-pictures/6520c157fb8ab0d71c3cdaba001b69af/a3cebf6f8a827da7315846107d4841c2.jpg",
-      "age_months": 3,
-      "intake": 1797653348,
       "sex": "Female",
       "adoptable": true
     },
