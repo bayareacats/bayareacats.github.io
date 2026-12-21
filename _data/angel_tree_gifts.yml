@@ -15,10 +15,6 @@
   store: givebutter
   url: https://givebutter.com/CCHEZp
 
-- name: Spin mop and bucket
-  image: /images/wishes/spin-mop-bucket.jpg
-  store: amazon
-
 - name: Cardboard carriers
   image: /images/wishes/cardboard-carriers.jpg
   store: amazon
