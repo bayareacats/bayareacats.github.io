@@ -1,11 +1,11 @@
 {
-  "generatedAt": "2026-12-21T22:26:41.705Z",
+  "generatedAt": "2026-12-22T20:44:40.251Z",
   "pageName": "All Time--All Cities",
   "metrics": [
     {
       "key": "cats_assisted",
       "label": "Cats Assisted",
-      "value": 11138,
+      "value": 11160,
       "source": {
         "baseId": "appklgrXgkT9hR2Ts",
         "interfaceId": "pbd0Wf6B070Uofn2i",
@@ -17,7 +17,7 @@
     {
       "key": "tnr_cats",
       "label": "TNR Cats",
-      "value": 4892,
+      "value": 4893,
       "source": {
         "baseId": "appklgrXgkT9hR2Ts",
         "interfaceId": "pbd0Wf6B070Uofn2i",
@@ -41,7 +41,7 @@
     {
       "key": "pets_fixed",
       "label": "Pets Fixed",
-      "value": 3210,
+      "value": 3231,
       "source": {
         "baseId": "appklgrXgkT9hR2Ts",
         "interfaceId": "pbd0Wf6B070Uofn2i",
@@ -53,7 +53,7 @@
     {
       "key": "cats_fixed",
       "label": "Cats Fixed",
-      "value": 9427,
+      "value": 9451,
       "source": {
         "baseId": "appklgrXgkT9hR2Ts",
         "tableId": "tblQ2W7X4SLNfERIP",
@@ -64,7 +64,7 @@
     {
       "key": "adoptions",
       "label": "Adoptions",
-      "value": 1581,
+      "value": 1582,
       "source": {
         "api": "Shelterluv",
         "endpoint": "/api/v1/events",
@@ -73,7 +73,7 @@
     }
   ],
   "spayNeuter": {
-    "catsFixedLastWeek": 193,
+    "catsFixedLastWeek": 192,
     "periodStart": "2026-12-13",
     "periodEnd": "2026-12-19",
     "timeZone": "America/Los_Angeles",
@@ -256,27 +256,27 @@
         },
         {
           "year": 2026,
-          "total": 5815,
+          "total": 5837,
           "segments": {
             "tnr": {
-              "value": 1869,
-              "height": 31.15
+              "value": 1870,
+              "height": 31.166666666666664
             },
             "rescued": {
               "value": 1736,
               "height": 28.933333333333334
             },
             "pet_spay_neuter": {
-              "value": 2164,
-              "height": 36.06666666666667
+              "value": 2185,
+              "height": 36.41666666666667
             },
             "other_service": {
               "value": 46,
               "height": 0.7666666666666666
             }
           },
-          "label": "5.815k",
-          "height": 96.91666666666666
+          "label": "5.837k",
+          "height": 97.28333333333333
         }
       ]
     }
