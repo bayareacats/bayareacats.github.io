@@ -1,11 +1,11 @@
 {
-  "generatedAt": "2026-12-22T20:44:40.251Z",
+  "generatedAt": "2026-12-23T20:29:23.029Z",
   "pageName": "All Time--All Cities",
   "metrics": [
     {
       "key": "cats_assisted",
       "label": "Cats Assisted",
-      "value": 11160,
+      "value": 11162,
       "source": {
         "baseId": "appklgrXgkT9hR2Ts",
         "interfaceId": "pbd0Wf6B070Uofn2i",
@@ -17,7 +17,7 @@
     {
       "key": "tnr_cats",
       "label": "TNR Cats",
-      "value": 4893,
+      "value": 4895,
       "source": {
         "baseId": "appklgrXgkT9hR2Ts",
         "interfaceId": "pbd0Wf6B070Uofn2i",
@@ -64,7 +64,7 @@
     {
       "key": "adoptions",
       "label": "Adoptions",
-      "value": 1582,
+      "value": 1583,
       "source": {
         "api": "Shelterluv",
         "endpoint": "/api/v1/events",
@@ -256,11 +256,11 @@
         },
         {
           "year": 2026,
-          "total": 5837,
+          "total": 5839,
           "segments": {
             "tnr": {
-              "value": 1870,
-              "height": 31.166666666666664
+              "value": 1872,
+              "height": 31.2
             },
             "rescued": {
               "value": 1736,
@@ -275,8 +275,8 @@
               "height": 0.7666666666666666
             }
           },
-          "label": "5.837k",
-          "height": 97.28333333333333
+          "label": "5.839k",
+          "height": 97.31666666666666
         }
       ]
     }
