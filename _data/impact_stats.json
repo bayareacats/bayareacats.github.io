@@ -1,11 +1,11 @@
 {
-  "generatedAt": "2026-12-23T20:29:23.029Z",
+  "generatedAt": "2026-12-24T20:30:14.157Z",
   "pageName": "All Time--All Cities",
   "metrics": [
     {
       "key": "cats_assisted",
       "label": "Cats Assisted",
-      "value": 11162,
+      "value": 11201,
       "source": {
         "baseId": "appklgrXgkT9hR2Ts",
         "interfaceId": "pbd0Wf6B070Uofn2i",
@@ -17,7 +17,7 @@
     {
       "key": "tnr_cats",
       "label": "TNR Cats",
-      "value": 4895,
+      "value": 4918,
       "source": {
         "baseId": "appklgrXgkT9hR2Ts",
         "interfaceId": "pbd0Wf6B070Uofn2i",
@@ -41,7 +41,7 @@
     {
       "key": "pets_fixed",
       "label": "Pets Fixed",
-      "value": 3231,
+      "value": 3246,
       "source": {
         "baseId": "appklgrXgkT9hR2Ts",
         "interfaceId": "pbd0Wf6B070Uofn2i",
@@ -53,7 +53,7 @@
     {
       "key": "cats_fixed",
       "label": "Cats Fixed",
-      "value": 9451,
+      "value": 9495,
       "source": {
         "baseId": "appklgrXgkT9hR2Ts",
         "tableId": "tblQ2W7X4SLNfERIP",
@@ -64,7 +64,7 @@
     {
       "key": "adoptions",
       "label": "Adoptions",
-      "value": 1583,
+      "value": 1584,
       "source": {
         "api": "Shelterluv",
         "endpoint": "/api/v1/events",
@@ -256,27 +256,27 @@
         },
         {
           "year": 2026,
-          "total": 5839,
+          "total": 5878,
           "segments": {
             "tnr": {
-              "value": 1872,
-              "height": 31.2
+              "value": 1895,
+              "height": 31.583333333333336
             },
             "rescued": {
               "value": 1736,
               "height": 28.933333333333334
             },
             "pet_spay_neuter": {
-              "value": 2185,
-              "height": 36.41666666666667
+              "value": 2200,
+              "height": 36.666666666666664
             },
             "other_service": {
-              "value": 46,
-              "height": 0.7666666666666666
+              "value": 47,
+              "height": 0.7833333333333333
             }
           },
-          "label": "5.839k",
-          "height": 97.31666666666666
+          "label": "5.878k",
+          "height": 97.96666666666667
         }
       ]
     }
