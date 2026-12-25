@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-24T19:50:14.805Z",
+  "generatedAt": "2026-12-25T19:37:14.133Z",
   "kittens": [
     {
       "id": "215056621",
@@ -76,7 +76,7 @@
     {
       "id": "215275181",
       "name": "Cardinal",
-      "photo": "https://new-s3.shelterluv.com/profile-pictures/00470310a97ca70966db3c253db3f2d9/2452d1336d9396d5088c1c9ad3ef3ed4.jpeg",
+      "photo": "https://new-s3.shelterluv.com/profile-pictures/4531e6f9e140e0c2e01318e86acfe1f9/704938644e881cd4843526dcb429ca7a.jpeg",
       "age_months": 4,
       "intake": 1797813028,
       "sex": "Male",
@@ -85,7 +85,7 @@
     {
       "id": "215275183",
       "name": "Coral",
-      "photo": "https://new-s3.shelterluv.com/profile-pictures/b3e5089aff1c0642fa3fab4a0d9086a8/9ecbd836d8be6bd20f82031023177225.jpeg",
+      "photo": "https://new-s3.shelterluv.com/profile-pictures/1e819e372ad38c714041403ff90d52da/1dce9425cf706c19bfe4449c2b1f468c.jpeg",
       "age_months": 4,
       "intake": 1797813028,
       "sex": "Female",
@@ -103,25 +103,25 @@
     {
       "id": "215275216",
       "name": "Carmine",
-      "photo": "https://new-s3.shelterluv.com/profile-pictures/798d527877b40e824c5d41136a808a3c/666fb510d4ae79bf87fe56a9053ec187.jpeg",
+      "photo": "https://new-s3.shelterluv.com/profile-pictures/92eee97df1ca2130f1c14cf00afb2e95/af854135aa115b19e860a0888253995e.jpeg",
       "age_months": 3,
       "intake": 1797813028,
       "sex": "Male",
       "adoptable": true
     },
     {
-      "id": "215275441",
-      "name": "Aquamarine",
-      "photo": "https://new-s3.shelterluv.com/profile-pictures/9ed6a8bbbd57538f74bd9810c2d41047/07b10caed8379a904acb106107865324.jpg",
+      "id": "215275434",
+      "name": "Emerald",
+      "photo": "https://new-s3.shelterluv.com/profile-pictures/98efd6e80b3b97fd74018194dd86b6e0/bfa48d30517af547c8ee132f06bbb4f8.jpg",
       "age_months": 6,
       "intake": 1797823248,
       "sex": "Female",
       "adoptable": true
     },
     {
-      "id": "215275434",
-      "name": "Emerald",
-      "photo": "https://new-s3.shelterluv.com/profile-pictures/d1d70cc2ca12b19f559888b8f801470f/f2e686818f72b1232492e3bd52204751.jpg",
+      "id": "215275441",
+      "name": "Aquamarine",
+      "photo": "https://new-s3.shelterluv.com/profile-pictures/9ed6a8bbbd57538f74bd9810c2d41047/07b10caed8379a904acb106107865324.jpg",
       "age_months": 6,
       "intake": 1797823248,
       "sex": "Female",
@@ -191,15 +191,6 @@
       "adoptable": false
     },
     {
-      "id": "215223375",
-      "name": "Tessa",
-      "photo": "https://new-s3.shelterluv.com/profile-pictures/910db2640832948824ec34d1f01e87d9/cc3fa084d428a6ab820b8f255ece04c5.jpeg",
-      "age_months": 7,
-      "intake": 1796965812,
-      "sex": "Female",
-      "adoptable": false
-    },
-    {
       "id": "215171603",
       "name": "Leilani",
       "photo": "https://new-s3.shelterluv.com/profile-pictures/e78f6cbbd426d20017a6880b71fe8caf/d7681675a8c93caabf03575961782c62.png",
@@ -251,33 +242,6 @@
       "age_months": 12,
       "intake": 1797795394,
       "sex": "Female",
-      "adoptable": false
-    },
-    {
-      "id": "215274396",
-      "name": "Little Tortie 1",
-      "photo": "https://new-s3.shelterluv.com/profile-pictures/f532629b490f7a58da362c9e25a565b1/3dd51aa7737cbc61f9a1b9bb302ccb5e.jpg",
-      "age_months": 1,
-      "intake": 1797797314,
-      "sex": "Female",
-      "adoptable": false
-    },
-    {
-      "id": "215274400",
-      "name": "Little Tabby",
-      "photo": "https://new-s3.shelterluv.com/profile-pictures/256c4c69e22db458bce0050a49658b08/dcf92f7910c0c5266774af53b2665f80.jpg",
-      "age_months": 1,
-      "intake": 1797797314,
-      "sex": "Male",
-      "adoptable": false
-    },
-    {
-      "id": "215274402",
-      "name": "Little Orange White",
-      "photo": "https://new-s3.shelterluv.com/profile-pictures/b163ec462feefe4145cd8c2d1ca4540a/b32bdba89c402f8cf129e904bb2e59bf.jpeg",
-      "age_months": 1,
-      "intake": 1797797314,
-      "sex": "Male",
       "adoptable": false
     },
     {
