@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-25T20:28:10.745Z",
+  "generatedAt": "2026-12-26T19:19:45.817Z",
   "pageName": "All Time--All Cities",
   "metrics": [
     {
@@ -64,7 +64,7 @@
     {
       "key": "adoptions",
       "label": "Adoptions",
-      "value": 1582,
+      "value": 1591,
       "source": {
         "api": "Shelterluv",
         "endpoint": "/api/v1/events",
