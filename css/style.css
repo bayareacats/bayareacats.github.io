@@ -99,6 +99,11 @@ hr {
   border-bottom: 1px solid rgba(144, 144, 144, 0.25);
 }
 
+/* Text lines carry extra space below them, so pull the divider up to match cards */
+:is(p, ul, ol) + hr {
+  margin-top: calc(var(--section) - 0.6rem);
+}
+
 ul, ol {
   margin-bottom: 1.5em;
   padding-left: 1.4em;
@@ -106,6 +111,10 @@ ul, ol {
 
 li {
   padding-bottom: 0.25em;
+}
+
+li:last-child {
+  padding-bottom: 0;
 }
 
 table {
