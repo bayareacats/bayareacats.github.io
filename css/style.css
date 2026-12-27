@@ -1028,6 +1028,10 @@ header.major p {
 .donate-fixed-stat .donate-hero-number{
   color: #285AA8;
 }
+.donate-adoptions-stat .donate-hero-label,
+.donate-fixed-stat .donate-hero-label {
+  color: #007f90;
+}
 .bac-stat{
   text-align:center;
 }
