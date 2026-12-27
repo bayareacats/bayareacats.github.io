@@ -744,17 +744,9 @@ header.major p {
 
 .donate-kicker,
 .home-newsletter-eyebrow {
-  margin: 0 0 0.35rem;
-  color: #007f90;
-  font-family: "Open Sans", system-ui, sans-serif;
-  font-size: 0.9375rem;
-  font-weight: 500;
-}
-
-/* "Our impact" on the Donate page keeps the bold capitals */
-.donate-proof .donate-kicker {
-  margin-bottom: 0.75rem;
+  margin: 0 0 0.75rem;
   color: #0097A7;
+  font-family: "Open Sans", system-ui, sans-serif;
   font-size: 0.72rem;
   font-weight: 700;
   letter-spacing: 0.22em;
