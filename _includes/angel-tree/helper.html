@@ -1,8 +1,8 @@
 {% comment %}
 Floating Wishlist Angel Tree helper, bottom right of every page.
-Turn it off by setting angel_tree_helper: false in _config.yml.
+Shown when angel_tree is true in _config.yml.
 {% endcomment %}
-{% if site.angel_tree_helper != false and page.url != '/angel-tree' and page.url != '/angel-tree.html' %}
+{% if page.url != '/angel-tree' and page.url != '/angel-tree.html' %}
 <div class="at-helper" id="at-helper" hidden>
     <div class="at-helper-bubble" id="at-helper-bubble">
         <button type="button" class="at-helper-close" id="at-helper-close" aria-label="Close message">&times;</button>

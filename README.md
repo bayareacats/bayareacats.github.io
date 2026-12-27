@@ -25,16 +25,25 @@ AIRTABLE_TOKEN=pat_xxx SHELTERLUV_API_KEY=key_xxx AIRTABLE_MCP_BIN=airtable-mcp 
 
 In GitHub, add `AIRTABLE_TOKEN` and `SHELTERLUV_API_KEY` repository secrets. The `Update impact stats` workflow can be run manually and is also scheduled daily.
 
-## Wishlist Angel Tree
+## Wishlist Angel Tree (holiday, currently off)
 
-`/angel-tree` shows adoptable cats as ornaments on a drawn tree. Clicking one opens the cat's full photo and one wish from `_data/angel_tree_gifts.yml` (cats cycle through that list), with a button to that wishlist. Add or remove wishes there to match the Chewy and Amazon lists.
+One switch in `_config.yml` turns the whole thing on or off: `angel_tree: true` or `false`. It controls the `/angel-tree` page, the section on the Donate page, the small floating tree on every page, the sitemap entry, and the daily ornament refresh. While it is off, `/angel-tree` sends visitors to `/donate`.
 
-A small floating tree in the bottom right of every page links to the angel tree. Visitors can close it (it stays closed for 3 days). Turn it off site-wide with `angel_tree_helper: false` in `_config.yml`.
+To bring it back for the season:
 
-Ornaments come from `_data/angel_tree.json`, built from Shelterluv's publishable animals: the 8 longest residents with photos, by earliest intake date (set `ANGEL_TREE_COUNT` to change how many):
+1. Update the wishes in `_data/angel_tree_gifts.yml` to match the current wishlists.
+2. Run the `Update angel tree` workflow from the Actions tab to load current cats.
+3. Set `angel_tree: true` in `_config.yml` and push. Locally, restart `jekyll serve` to pick up the change.
+
+Where things live:
+
+- `_includes/angel-tree/`: `page.html` (the page and its pop-up), `donate.html` (Donate section), `helper.html` (floating tree), `svg.html` (the drawing)
+- `css/angel-tree.css`: all of its styles, except the floating tree, which carries its own
+- `_data/angel_tree.json`: the cats, written by `scripts/update-angel-tree.mjs`
+- `images/angel-tree-*` and `images/wishes/`: photos
+
+To refresh the cats locally:
 
 ```sh
 SHELTERLUV_API_KEY=key_xxx node scripts/update-angel-tree.mjs
 ```
-
-The `Update angel tree` workflow refreshes the ornaments every morning and can be run manually from the Actions tab.
