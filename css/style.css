@@ -795,13 +795,13 @@ header.major p {
 
 .donate-hero-widget {
   display: flex;
-  flex: 1 1 520px;
+  flex: 1 1 440px;
   justify-content: flex-start;
   width: 100%;
   min-width: 0;
 }
 
-@container (min-width: 942px) {
+@container (min-width: 862px) {
   .donate-hero-widget {
     justify-content: flex-end;
   }
@@ -809,7 +809,7 @@ header.major p {
 
 .donate-hero-widget givebutter-widget {
   display: block;
-  width: 560px;
+  width: 440px; /* matches the Givebutter form, so it lines up with the right edge */
   max-width: 100%;
   min-height: 0;
 }
