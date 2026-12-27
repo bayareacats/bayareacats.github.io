@@ -775,20 +775,20 @@ header.major p {
   color: #0097A7;
   font-family: "Quicksand", sans-serif;
   font-size: clamp(2.25rem, 1.8rem + 1.6vw, 3rem);
-  font-weight: 700;
+  font-weight: 500;
   line-height: 1;
 }
 
 .donate-hero-label {
   max-width: 18rem;
-  color: #708094;
-  font-size: var(--text-lead);
-  line-height: 1.35;
+  color: #556276;
+  font-size: var(--text);
+  line-height: 1.5;
 }
 
 .donate-hero-label strong {
-  color: #285AA8;
-  font-weight: 700;
+  color: inherit;
+  font-weight: 500;
 }
 
 .donate-hero-widget {
@@ -1028,10 +1028,6 @@ header.major p {
 .donate-fixed-stat .donate-hero-number{
   color: #285AA8;
 }
-.donate-adoptions-stat .donate-hero-label strong,
-.donate-fixed-stat .donate-hero-label strong{
-  color: #0097A7;
-}
 .bac-stat{
   text-align:center;
 }
@@ -1121,7 +1117,7 @@ header.major p {
 }
 .sn-note {
   margin: 1.25rem 0 1.5rem;
-  padding: var(--card-pad);
+  padding: 1.25rem var(--card-pad);
   background: #eef8fc;
   border-radius: 30px;
 }
@@ -1288,7 +1284,7 @@ header.major p {
   flex: 0 0 auto;
   width: 240px;
   height: auto;
-  margin: 1rem 3rem 1rem 2rem;
+  margin: 0 2rem;
 }
 @media (max-width: 736px) {
   .sn-note {
