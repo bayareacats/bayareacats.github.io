@@ -19,7 +19,6 @@
 
 .angel-tree-page .angel-tree-steps li {
   counter-increment: angel-step;
-  font-family: "Quicksand", sans-serif;
   font-weight: 500;
   padding-left: 0;
 }
@@ -187,7 +186,6 @@
 .angel-tree-more {
   margin-top: 1rem;
   text-align: center;
-  font-family: "Quicksand", sans-serif;
 }
 
 .angel-tree-instore {
