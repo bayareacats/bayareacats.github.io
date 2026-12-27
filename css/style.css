@@ -751,6 +751,16 @@ header.major p {
   font-weight: 500;
 }
 
+/* "Our impact" on the Donate page keeps the bold capitals */
+.donate-proof .donate-kicker {
+  margin-bottom: 0.75rem;
+  color: #0097A7;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+}
+
 .donate-hero h2 {
   margin: 0 0 1.05rem;
   font-size: var(--h1);
@@ -774,21 +784,21 @@ header.major p {
 .donate-hero-number {
   color: #0097A7;
   font-family: "Quicksand", sans-serif;
-  font-size: clamp(2.25rem, 1.8rem + 1.6vw, 3rem);
-  font-weight: 500;
+  font-size: 3.25rem;
+  font-weight: 700;
   line-height: 1;
 }
 
 .donate-hero-label {
   max-width: 18rem;
-  color: #556276;
-  font-size: var(--text);
-  line-height: 1.5;
+  color: #708094;
+  font-size: 1.15rem;
+  line-height: 1.35;
 }
 
 .donate-hero-label strong {
-  color: inherit;
-  font-weight: 500;
+  color: #285AA8;
+  font-weight: 700;
 }
 
 .donate-hero-widget {
@@ -1028,9 +1038,9 @@ header.major p {
 .donate-fixed-stat .donate-hero-number{
   color: #285AA8;
 }
-.donate-adoptions-stat .donate-hero-label,
-.donate-fixed-stat .donate-hero-label {
-  color: #007f90;
+.donate-adoptions-stat .donate-hero-label strong,
+.donate-fixed-stat .donate-hero-label strong{
+  color: #0097A7;
 }
 .bac-stat{
   text-align:center;
