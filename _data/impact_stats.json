@@ -1,11 +1,11 @@
 {
-  "generatedAt": "2026-12-26T19:19:45.817Z",
+  "generatedAt": "2026-12-27T19:30:08.283Z",
   "pageName": "All Time--All Cities",
   "metrics": [
     {
       "key": "cats_assisted",
       "label": "Cats Assisted",
-      "value": 11235,
+      "value": 11232,
       "source": {
         "baseId": "appklgrXgkT9hR2Ts",
         "interfaceId": "pbd0Wf6B070Uofn2i",
@@ -41,7 +41,7 @@
     {
       "key": "pets_fixed",
       "label": "Pets Fixed",
-      "value": 3272,
+      "value": 3269,
       "source": {
         "baseId": "appklgrXgkT9hR2Ts",
         "interfaceId": "pbd0Wf6B070Uofn2i",
@@ -53,7 +53,7 @@
     {
       "key": "cats_fixed",
       "label": "Cats Fixed",
-      "value": 9530,
+      "value": 9527,
       "source": {
         "baseId": "appklgrXgkT9hR2Ts",
         "tableId": "tblQ2W7X4SLNfERIP",
@@ -64,7 +64,7 @@
     {
       "key": "adoptions",
       "label": "Adoptions",
-      "value": 1591,
+      "value": 1605,
       "source": {
         "api": "Shelterluv",
         "endpoint": "/api/v1/events",
@@ -73,9 +73,9 @@
     }
   ],
   "spayNeuter": {
-    "catsFixedLastWeek": 192,
-    "periodStart": "2026-12-13",
-    "periodEnd": "2026-12-19",
+    "catsFixedLastWeek": 126,
+    "periodStart": "2026-12-20",
+    "periodEnd": "2026-12-26",
     "timeZone": "America/Los_Angeles",
     "source": {
       "baseId": "appklgrXgkT9hR2Ts",
@@ -256,7 +256,7 @@
         },
         {
           "year": 2026,
-          "total": 5912,
+          "total": 5909,
           "segments": {
             "tnr": {
               "value": 1901,
@@ -267,16 +267,16 @@
               "height": 28.933333333333334
             },
             "pet_spay_neuter": {
-              "value": 2226,
-              "height": 37.1
+              "value": 2223,
+              "height": 37.05
             },
             "other_service": {
               "value": 49,
               "height": 0.8166666666666665
             }
           },
-          "label": "5.912k",
-          "height": 98.53333333333333
+          "label": "5.909k",
+          "height": 98.48333333333333
         }
       ]
     }
