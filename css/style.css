@@ -745,11 +745,11 @@ header.major p {
 .donate-kicker,
 .home-newsletter-eyebrow {
   margin: 0 0 0.5rem;
-  color: #0097A7;
+  color: #007f90;
   font-family: "Open Sans", system-ui, sans-serif;
-  font-size: 0.75rem;
-  font-weight: 700;
-  letter-spacing: 0.16em;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
 }
 
