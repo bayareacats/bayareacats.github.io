@@ -15,6 +15,17 @@
 
     {% if page.name == 'contact.html' or page.name == 'spay-neuter.html' %}
     <script>
+      // The form's "Email" question is a plain text field, so match it by title too.
+      function findEmail(fields) {
+        const field = (Array.isArray(fields) ? fields : []).find(function (f) {
+          return f && (f.type === 'INPUT_EMAIL' || /^\s*(e-?mail|correo)/i.test(f.title || ''));
+        });
+        const answer = field && field.answer;
+        const value = answer && typeof answer === 'object' ? answer.value || answer.raw : answer;
+        const email = typeof value === 'string' ? value.trim().toLowerCase() : '';
+        return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) ? email : '';
+      }
+
       window.addEventListener('message', function (message) {
         if (message.origin !== 'https://tally.so') return;
 
@@ -31,6 +42,11 @@
         }
 
         if (data && data.event === 'Tally.FormSubmitted') {
+          // Enhanced conversions: Google's tag hashes the email in the browser before
+          // sending it. The conversion still counts if no valid email is found.
+          const email = findEmail(data.payload && data.payload.fields);
+          if (email) window.gtag('set', 'user_data', { email: email });
+
           window.gtag('event', 'conversion', {
             send_to: 'AW-18582544904/7rbCCKbb9bodEIjE7JxF',
             value: 1.0,
