@@ -1,11 +1,11 @@
 {
-  "generatedAt": "2026-12-29T00:06:57.508Z",
+  "generatedAt": "2026-12-29T21:46:33.338Z",
   "pageName": "All Time--All Cities",
   "metrics": [
     {
       "key": "cats_assisted",
       "label": "Cats Assisted",
-      "value": 11282,
+      "value": 11278,
       "source": {
         "baseId": "appklgrXgkT9hR2Ts",
         "interfaceId": "pbd0Wf6B070Uofn2i",
@@ -29,7 +29,7 @@
     {
       "key": "rescued",
       "label": "Cats / Kittens Rescued",
-      "value": 2924,
+      "value": 2920,
       "source": {
         "baseId": "appklgrXgkT9hR2Ts",
         "interfaceId": "pbd0Wf6B070Uofn2i",
@@ -64,7 +64,7 @@
     {
       "key": "adoptions",
       "label": "Adoptions",
-      "value": 1605,
+      "value": 1603,
       "source": {
         "api": "Shelterluv",
         "endpoint": "/api/v1/events",
@@ -256,15 +256,15 @@
         },
         {
           "year": 2026,
-          "total": 5959,
+          "total": 5955,
           "segments": {
             "tnr": {
               "value": 1946,
               "height": 32.43333333333333
             },
             "rescued": {
-              "value": 1741,
-              "height": 29.01666666666667
+              "value": 1737,
+              "height": 28.95
             },
             "pet_spay_neuter": {
               "value": 2223,
@@ -275,8 +275,8 @@
               "height": 0.8166666666666665
             }
           },
-          "label": "5.959k",
-          "height": 99.31666666666666
+          "label": "5.955k",
+          "height": 99.25
         }
       ]
     }
