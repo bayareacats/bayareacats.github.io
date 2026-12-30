@@ -1,11 +1,11 @@
 {
-  "generatedAt": "2026-12-29T21:46:33.338Z",
+  "generatedAt": "2026-12-30T21:08:10.003Z",
   "pageName": "All Time--All Cities",
   "metrics": [
     {
       "key": "cats_assisted",
       "label": "Cats Assisted",
-      "value": 11278,
+      "value": 11313,
       "source": {
         "baseId": "appklgrXgkT9hR2Ts",
         "interfaceId": "pbd0Wf6B070Uofn2i",
@@ -17,7 +17,7 @@
     {
       "key": "tnr_cats",
       "label": "TNR Cats",
-      "value": 4969,
+      "value": 4986,
       "source": {
         "baseId": "appklgrXgkT9hR2Ts",
         "interfaceId": "pbd0Wf6B070Uofn2i",
@@ -29,7 +29,7 @@
     {
       "key": "rescued",
       "label": "Cats / Kittens Rescued",
-      "value": 2920,
+      "value": 2921,
       "source": {
         "baseId": "appklgrXgkT9hR2Ts",
         "interfaceId": "pbd0Wf6B070Uofn2i",
@@ -41,7 +41,7 @@
     {
       "key": "pets_fixed",
       "label": "Pets Fixed",
-      "value": 3269,
+      "value": 3283,
       "source": {
         "baseId": "appklgrXgkT9hR2Ts",
         "interfaceId": "pbd0Wf6B070Uofn2i",
@@ -53,7 +53,7 @@
     {
       "key": "cats_fixed",
       "label": "Cats Fixed",
-      "value": 9575,
+      "value": 9613,
       "source": {
         "baseId": "appklgrXgkT9hR2Ts",
         "tableId": "tblQ2W7X4SLNfERIP",
@@ -64,7 +64,7 @@
     {
       "key": "adoptions",
       "label": "Adoptions",
-      "value": 1603,
+      "value": 1606,
       "source": {
         "api": "Shelterluv",
         "endpoint": "/api/v1/events",
@@ -73,7 +73,7 @@
     }
   ],
   "spayNeuter": {
-    "catsFixedLastWeek": 126,
+    "catsFixedLastWeek": 125,
     "periodStart": "2026-12-20",
     "periodEnd": "2026-12-26",
     "timeZone": "America/Los_Angeles",
@@ -235,8 +235,8 @@
           "total": 2612,
           "segments": {
             "tnr": {
-              "value": 1337,
-              "height": 22.28333333333333
+              "value": 1336,
+              "height": 22.26666666666667
             },
             "rescued": {
               "value": 601,
@@ -247,8 +247,8 @@
               "height": 10.683333333333334
             },
             "other_service": {
-              "value": 33,
-              "height": 0.5499999999999999
+              "value": 34,
+              "height": 0.5666666666666667
             }
           },
           "label": "2.612k",
@@ -256,27 +256,27 @@
         },
         {
           "year": 2026,
-          "total": 5955,
+          "total": 5990,
           "segments": {
             "tnr": {
-              "value": 1946,
-              "height": 32.43333333333333
+              "value": 1964,
+              "height": 32.733333333333334
             },
             "rescued": {
-              "value": 1737,
-              "height": 28.95
+              "value": 1738,
+              "height": 28.96666666666667
             },
             "pet_spay_neuter": {
-              "value": 2223,
-              "height": 37.05
+              "value": 2237,
+              "height": 37.28333333333333
             },
             "other_service": {
-              "value": 49,
-              "height": 0.8166666666666665
+              "value": 51,
+              "height": 0.8500000000000001
             }
           },
-          "label": "5.955k",
-          "height": 99.25
+          "label": "5.99k",
+          "height": 99.83333333333333
         }
       ]
     }
