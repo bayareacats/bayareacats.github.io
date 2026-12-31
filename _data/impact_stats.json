@@ -1,11 +1,11 @@
 {
-  "generatedAt": "2026-12-30T21:08:10.003Z",
+  "generatedAt": "2026-12-31T21:15:19.216Z",
   "pageName": "All Time--All Cities",
   "metrics": [
     {
       "key": "cats_assisted",
       "label": "Cats Assisted",
-      "value": 11313,
+      "value": 11416,
       "source": {
         "baseId": "appklgrXgkT9hR2Ts",
         "interfaceId": "pbd0Wf6B070Uofn2i",
@@ -17,7 +17,7 @@
     {
       "key": "tnr_cats",
       "label": "TNR Cats",
-      "value": 4986,
+      "value": 5013,
       "source": {
         "baseId": "appklgrXgkT9hR2Ts",
         "interfaceId": "pbd0Wf6B070Uofn2i",
@@ -29,7 +29,7 @@
     {
       "key": "rescued",
       "label": "Cats / Kittens Rescued",
-      "value": 2921,
+      "value": 2922,
       "source": {
         "baseId": "appklgrXgkT9hR2Ts",
         "interfaceId": "pbd0Wf6B070Uofn2i",
@@ -41,7 +41,7 @@
     {
       "key": "pets_fixed",
       "label": "Pets Fixed",
-      "value": 3283,
+      "value": 3357,
       "source": {
         "baseId": "appklgrXgkT9hR2Ts",
         "interfaceId": "pbd0Wf6B070Uofn2i",
@@ -53,7 +53,7 @@
     {
       "key": "cats_fixed",
       "label": "Cats Fixed",
-      "value": 9613,
+      "value": 9719,
       "source": {
         "baseId": "appklgrXgkT9hR2Ts",
         "tableId": "tblQ2W7X4SLNfERIP",
@@ -64,7 +64,7 @@
     {
       "key": "adoptions",
       "label": "Adoptions",
-      "value": 1606,
+      "value": 1609,
       "source": {
         "api": "Shelterluv",
         "endpoint": "/api/v1/events",
@@ -88,8 +88,12 @@
   "charts": {
     "yearlyCatTypes": {
       "title": "Cats Assisted Per Year",
-      "maxValue": 6000,
+      "maxValue": 6500,
       "yAxis": [
+        {
+          "value": 6000,
+          "label": "6k"
+        },
         {
           "value": 5500,
           "label": "5.5k"
@@ -164,23 +168,23 @@
           "segments": {
             "tnr": {
               "value": 431,
-              "height": 7.183333333333334
+              "height": 6.63076923076923
             },
             "rescued": {
               "value": 225,
-              "height": 3.75
+              "height": 3.4615384615384617
             },
             "pet_spay_neuter": {
               "value": 6,
-              "height": 0.1
+              "height": 0.0923076923076923
             },
             "other_service": {
               "value": 5,
-              "height": 0.08333333333333334
+              "height": 0.07692307692307693
             }
           },
           "label": "667",
-          "height": 11.116666666666667
+          "height": 10.261538461538462
         },
         {
           "year": 2023,
@@ -188,23 +192,23 @@
           "segments": {
             "tnr": {
               "value": 501,
-              "height": 8.35
+              "height": 7.707692307692307
             },
             "rescued": {
               "value": 237,
-              "height": 3.95
+              "height": 3.646153846153846
             },
             "pet_spay_neuter": {
               "value": 232,
-              "height": 3.8666666666666667
+              "height": 3.569230769230769
             },
             "other_service": {
               "value": 24,
-              "height": 0.4
+              "height": 0.3692307692307692
             }
           },
           "label": "994",
-          "height": 16.566666666666666
+          "height": 15.292307692307691
         },
         {
           "year": 2024,
@@ -212,23 +216,23 @@
           "segments": {
             "tnr": {
               "value": 754,
-              "height": 12.566666666666668
+              "height": 11.600000000000001
             },
             "rescued": {
               "value": 120,
-              "height": 2
+              "height": 1.8461538461538463
             },
             "pet_spay_neuter": {
               "value": 167,
-              "height": 2.7833333333333337
+              "height": 2.569230769230769
             },
             "other_service": {
               "value": 9,
-              "height": 0.15
+              "height": 0.13846153846153844
             }
           },
           "label": "1.05k",
-          "height": 17.5
+          "height": 16.153846153846153
         },
         {
           "year": 2025,
@@ -236,47 +240,47 @@
           "segments": {
             "tnr": {
               "value": 1336,
-              "height": 22.26666666666667
+              "height": 20.553846153846152
             },
             "rescued": {
               "value": 601,
-              "height": 10.016666666666667
+              "height": 9.246153846153845
             },
             "pet_spay_neuter": {
               "value": 641,
-              "height": 10.683333333333334
+              "height": 9.861538461538462
             },
             "other_service": {
               "value": 34,
-              "height": 0.5666666666666667
+              "height": 0.5230769230769231
             }
           },
           "label": "2.612k",
-          "height": 43.53333333333333
+          "height": 40.184615384615384
         },
         {
           "year": 2026,
-          "total": 5990,
+          "total": 6093,
           "segments": {
             "tnr": {
-              "value": 1964,
-              "height": 32.733333333333334
+              "value": 1991,
+              "height": 30.63076923076923
             },
             "rescued": {
-              "value": 1738,
-              "height": 28.96666666666667
+              "value": 1739,
+              "height": 26.753846153846155
             },
             "pet_spay_neuter": {
-              "value": 2237,
-              "height": 37.28333333333333
+              "value": 2311,
+              "height": 35.55384615384615
             },
             "other_service": {
-              "value": 51,
-              "height": 0.8500000000000001
+              "value": 52,
+              "height": 0.8
             }
           },
-          "label": "5.99k",
-          "height": 99.83333333333333
+          "label": "6.093k",
+          "height": 93.73846153846154
         }
       ]
     }
