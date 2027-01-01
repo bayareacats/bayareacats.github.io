@@ -5,8 +5,6 @@ import { mkdir, writeFile } from "node:fs/promises";
 import { dirname, resolve } from "node:path";
 
 const BASE_ID = "appklgrXgkT9hR2Ts";
-const INTERFACE_ID = "pbd0Wf6B070Uofn2i";
-const PAGE_ID = "pag1nZ5rVYwBnnREh";
 const OUTPUT_FILE = resolve("_data/impact_stats.json");
 const MAX_PAGE_SIZE = 1000;
 const requestedPageSize = Number.parseInt(
@@ -18,7 +16,6 @@ const PAGE_SIZE = Number.isInteger(requestedPageSize)
   : MAX_PAGE_SIZE;
 const CAT_TABLE_ID = "tblQ2W7X4SLNfERIP";
 const YEAR_FIELD_ID = "fld4k3z7yAq8zQpfD";
-const CAT_TYPE_FIELD_ID = "fldiK7pB4M5DnbMRG";
 // Cats table "S/N Status" field. Only cats whose status is exactly "Fixed" count toward cats_fixed
 // ("Already Fixed", "N/A (Transferred)", "N/A (Deceased)" and "Unfixed" are left out).
 const FIXED_STATUS_FIELD_ID = "fldwIM7nCgdfbrzJ6";
@@ -34,63 +31,49 @@ const REPORT_TIME_ZONE = "America/Los_Angeles";
 const CHART_START_YEAR = 2022;
 const SHELTERLUV_API_BASE_URL = "https://www.shelterluv.com/api/v1";
 const SHELTERLUV_PAGE_SIZE = 100;
-const EXCLUDED_CAT_TYPES = new Set(["Pending Outcome"]);
-const ASSISTED_CAT_TYPES = new Set([
-  "Rescued",
-  "Pet Spay / Neuter",
-  "Trap-Neuter-Return",
-  "Other Service",
-]);
-
-const metrics = [
-  {
-    key: "cats_assisted",
-    label: "Cats Assisted",
-    elementId: "pelB0XCL1Qwy4nIk0",
-    tableId: "tblQ2W7X4SLNfERIP",
-  },
-  {
-    key: "tnr_cats",
-    label: "TNR Cats",
-    elementId: "pelLeWFgA83UBpBCJ",
-    tableId: "tblQ2W7X4SLNfERIP",
-  },
-  {
-    key: "rescued",
-    label: "Cats / Kittens Rescued",
-    elementId: "pelbTGtKAw3rW80tj",
-    tableId: "tblQ2W7X4SLNfERIP",
-  },
-  {
-    key: "pets_fixed",
-    label: "Pets Fixed",
-    elementId: "peltGhHs2iXpHCzid",
-    tableId: "tblQ2W7X4SLNfERIP",
-  },
-];
-
+const IMPACT_TABLE = "tblLImIeu22tSr5lu";
+const IMPACT_YEAR = "fldO5VnsZN48uHarq";
+const IMPACT_PROGRAM = "fldHGzA77NhUbblQ4";
+const IMPACT_CAT = "fldfiEBVUuvb4lCkY";
 const catTypeSeries = [
-  {
-    key: "tnr",
-    label: "Trap-Neuter-Return",
-    value: "Trap-Neuter-Return",
-  },
-  {
-    key: "rescued",
-    label: "Rescued",
-    value: "Rescued",
-  },
-  {
-    key: "pet_spay_neuter",
-    label: "Pet Spay / Neuter",
-    value: "Pet Spay / Neuter",
-  },
-  {
-    key: "other_service",
-    label: "Other Service",
-    value: "Other Service",
-  },
+  { key: "pet_spay_neuter", label: "Owned Pets Fixed" },
+  { key: "tnr", label: "Community Cats TNR’d" },
+  { key: "adopted", label: "Adopted" },
+  { key: "transferred", label: "Transferred" },
 ];
+
+// Same one-cat-per-year credits as the public Airtable chart.
+// Fetch all pages, ignoring raw events with no Impact Year.
+async function listImpactCredits() {
+  const credits = [];
+  const seen = new Set();
+  let cursor;
+  do {
+    const page = await runAirtableTool("list-records-for-table", {
+      baseId: BASE_ID,
+      tableId: IMPACT_TABLE,
+      fieldIds: [IMPACT_YEAR, IMPACT_PROGRAM, IMPACT_CAT],
+      pageSize: PAGE_SIZE,
+      ...(cursor ? { cursor } : {}),
+    });
+    for (const row of page.records) {
+      const fields = row.cellValuesByFieldId || {};
+      const year = fields[IMPACT_YEAR];
+      if (!year) continue;
+      const cat = fields[IMPACT_CAT];
+      const series = catTypeSeries.find(item => item.label === fields[IMPACT_PROGRAM]);
+      const key = year + "|" + cat;
+      if (!/^20[0-9]{2}$/.test(year) || !series || !cat || seen.has(key)) {
+        throw Error("Invalid or duplicate impact credit. Check Shelterluv Events.");
+      }
+      seen.add(key);
+      credits.push({ year: Number(year), series });
+    }
+    cursor = page.nextCursor;
+  } while (cursor);
+  if (!credits.length) throw Error("No impact credits. Keeping previous stats.");
+  return credits;
+}
 
 function cliInvocation() {
   if (process.env.AIRTABLE_MCP_BIN) {
@@ -150,7 +133,7 @@ async function listAllCats() {
     const response = await runAirtableTool("list-records-for-table", {
       baseId: BASE_ID,
       tableId: CAT_TABLE_ID,
-      fieldIds: [YEAR_FIELD_ID, CAT_TYPE_FIELD_ID, FIXED_STATUS_FIELD_ID],
+      fieldIds: [YEAR_FIELD_ID, FIXED_STATUS_FIELD_ID],
       pageSize: PAGE_SIZE,
       ...(cursor ? { cursor } : {}),
     });
@@ -240,19 +223,6 @@ function getFieldValueName(value) {
   }
 
   return value;
-}
-
-function getCatType(record) {
-  return getFieldValueName(record.cellValuesByFieldId?.[CAT_TYPE_FIELD_ID]);
-}
-
-function countRecordsByCatType(records, catType) {
-  return records.filter((record) => getCatType(record) === catType).length;
-}
-
-function isAssistedCatType(record) {
-  const catType = getCatType(record);
-  return ASSISTED_CAT_TYPES.has(catType) && !EXCLUDED_CAT_TYPES.has(catType);
 }
 
 function getIsoDateInTimeZone(date, timeZone) {
@@ -365,41 +335,18 @@ function buildAdoptionMetric(events) {
   };
 }
 
-function buildMetrics(records, shelterluvEvents) {
-  const currentYear = new Date().getFullYear();
-  const impactRecords = records.filter((record) => {
-    const year = Number.parseInt(record.cellValuesByFieldId?.[YEAR_FIELD_ID], 10);
-    return Number.isInteger(year) && year >= CHART_START_YEAR && year <= currentYear && isAssistedCatType(record);
-  });
-
-  const airtableMetrics = metrics.map((metric) => {
-    let value;
-
-    if (metric.key === "cats_assisted") {
-      value = impactRecords.length;
-    } else if (metric.key === "tnr_cats") {
-      value = countRecordsByCatType(impactRecords, "Trap-Neuter-Return");
-    } else if (metric.key === "rescued") {
-      value = countRecordsByCatType(impactRecords, "Rescued");
-    } else {
-      value = countRecordsByCatType(impactRecords, "Pet Spay / Neuter");
-    }
-
-    return {
-      key: metric.key,
-      label: metric.label,
-      value,
-      source: {
-        baseId: BASE_ID,
-        interfaceId: INTERFACE_ID,
-        pageId: PAGE_ID,
-        elementId: metric.elementId,
-        tableId: metric.tableId,
-      },
-    };
-  });
-
-  return [...airtableMetrics, buildCatsFixedMetric(records, currentYear), buildAdoptionMetric(shelterluvEvents)];
+function buildMetrics(records, shelterluvEvents, chart) {
+  const source = { baseId: BASE_ID, tableId: IMPACT_TABLE, yearFieldId: IMPACT_YEAR, programFieldId: IMPACT_PROGRAM };
+  const sum = fn => chart.years.reduce((total, row) => total + fn(row), 0);
+  const count = key => sum(row => row.segments[key].value);
+  return [
+    { key: "cats_assisted", label: "Cats Assisted", value: sum(row => row.total), source },
+    { key: "tnr_cats", label: "TNR Cats", value: count("tnr"), source },
+    { key: "rescued", label: "Adopted or Transferred", value: count("adopted") + count("transferred"), source },
+    { key: "pets_fixed", label: "Pets Fixed", value: count("pet_spay_neuter"), source },
+    buildCatsFixedMetric(records, new Date().getFullYear()),
+    buildAdoptionMetric(shelterluvEvents),
+  ];
 }
 
 function buildCatsFixedMetric(records, currentYear) {
@@ -439,30 +386,15 @@ function formatCompact(value) {
   })}k`;
 }
 
-function buildYearlyChart(records) {
-  const currentYear = new Date().getFullYear();
+function buildYearlyChart(credits) {
   const yearsByName = new Map();
-
-  for (const record of records) {
-    const values = record.cellValuesByFieldId || {};
-    const year = Number.parseInt(values[YEAR_FIELD_ID], 10);
-    const catType = getCatType(record);
-
-    if (!Number.isInteger(year) || year < CHART_START_YEAR || year > currentYear || !ASSISTED_CAT_TYPES.has(catType)) {
-      continue;
-    }
-
+  for (const { year, series } of credits) {
     if (!yearsByName.has(year)) {
       yearsByName.set(year, {
         year,
         total: 0,
         segments: Object.fromEntries(catTypeSeries.map((series) => [series.key, 0])),
       });
-    }
-
-    const series = catTypeSeries.find((item) => item.value === catType);
-    if (!series) {
-      continue;
     }
 
     const row = yearsByName.get(year);
@@ -512,8 +444,8 @@ async function main() {
     listAllAppointments(),
     listAllShelterluvEvents(),
   ]);
-  const updatedMetrics = buildMetrics(records, shelterluvEvents);
-  const yearlyCatTypes = buildYearlyChart(records);
+  const yearlyCatTypes = buildYearlyChart(await listImpactCredits());
+  const updatedMetrics = buildMetrics(records, shelterluvEvents, yearlyCatTypes);
   const spayNeuter = buildSpayNeuterWeeklyStat(appointments);
 
   const output = {
