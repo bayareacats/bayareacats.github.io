@@ -285,52 +285,35 @@ function buildSpayNeuterWeeklyStat(records, now = new Date()) {
   };
 }
 
-function getEventAnimalId(event) {
-  return event.AssociatedRecords?.find((record) => record.Type === "Animal")?.Id;
-}
-
-function getEventTime(event) {
-  return Number.parseInt(event.Time, 10) || 0;
-}
-
-function countCurrentAdoptions(events) {
-  const eventsByAnimal = new Map();
-
+function countAdoptionsSinceOpening(events) {
+  // June 1, 2025 at midnight in Los Angeles. A later return does not erase an adoption.
+  const start = Date.parse("2025-06-01T00:00:00-07:00") / 1000;
+  const now = Date.now() / 1000;
+  const adopted = new Set();
   for (const event of events) {
-    const animalId = getEventAnimalId(event);
-    if (!animalId) {
-      continue;
-    }
-
-    if (!eventsByAnimal.has(animalId)) {
-      eventsByAnimal.set(animalId, []);
-    }
-
-    eventsByAnimal.get(animalId).push(event);
-  }
-
-  let adoptionCount = 0;
-
-  for (const animalEvents of eventsByAnimal.values()) {
-    const latestEvent = [...animalEvents].sort((a, b) => getEventTime(a) - getEventTime(b)).at(-1);
-
-    if (latestEvent?.Type === "Outcome.Adoption") {
-      adoptionCount += 1;
+    if (event.Type !== "Outcome.Adoption") continue;
+    const time = Number(event.Time);
+    if (!Number.isFinite(time) || time <= 0) throw Error("Invalid adoption date");
+    if (time < start || time > now) continue;
+    const animals = (event.AssociatedRecords || []).filter(record => record.Type === "Animal");
+    if (!animals.length) throw Error("Missing adoption animal");
+    for (const animal of animals) {
+      if (!animal.Id) throw Error("Missing adoption animal ID");
+      adopted.add(String(animal.Id));
     }
   }
-
-  return adoptionCount;
+  return adopted.size;
 }
 
 function buildAdoptionMetric(events) {
   return {
     key: "adoptions",
     label: "Adoptions",
-    value: countCurrentAdoptions(events),
+    value: countAdoptionsSinceOpening(events),
     source: {
       api: "Shelterluv",
       endpoint: "/api/v1/events",
-      rule: "Count animals whose latest event is Outcome.Adoption",
+      rule: "Distinct Shelterluv animals adopted since June 1, 2025 (America/Los_Angeles), including subsequent returns",
     },
   };
 }
