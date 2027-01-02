@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2027-01-01T23:15:05.008Z",
+  "generatedAt": "2027-01-02T00:16:02.096Z",
   "pageName": "All Time--All Cities",
   "metrics": [
     {
@@ -60,11 +60,11 @@
     {
       "key": "adoptions",
       "label": "Adoptions",
-      "value": 1610,
+      "value": 1612,
       "source": {
         "api": "Shelterluv",
         "endpoint": "/api/v1/events",
-        "rule": "Count animals whose latest event is Outcome.Adoption"
+        "rule": "Distinct Shelterluv animals adopted since June 1, 2025 (America/Los_Angeles), including subsequent returns"
       }
     }
   ],
